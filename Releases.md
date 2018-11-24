@@ -1,3 +1,7 @@
+### [Version 1.2.0](https://www.npmjs.com/package/bali-digital-notary/v/1.2.0)
+ * Refactored the notary interface and notary document format. A notarized document now has only a single notary seal and the document content is any string. This allows notarized documents to be nested.
+ * Updated the package dependencies to the latests versions of each package.
+
 ### [Version 1.1.3](https://www.npmjs.com/package/bali-digital-notary/v/1.1.3)
  * Updated the package dependency for the `bali-component-framework` to version 1.4.0.
 
