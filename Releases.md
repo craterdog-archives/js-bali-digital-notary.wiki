@@ -1,3 +1,7 @@
+### [Version 1.2.1](https://www.npmjs.com/package/bali-digital-notary/v/1.2.1)
+ * Removed `notary.NotarizedDocument` from the index.js file.
+ * Added a `notary.api.parseDocument(string)` method to the API to allow the importing of a NotarizedDocument from a string.
+
 ### [Version 1.2.0](https://www.npmjs.com/package/bali-digital-notary/v/1.2.0)
  * Refactored the notary interface and notary document format. A notarized document now has only a single notary seal and the document content is any string. This allows notarized documents to be nested.
  * Updated the package dependencies to the latests versions of each package.
