@@ -1,3 +1,6 @@
+### [Version 1.2.2](https://www.npmjs.com/package/bali-digital-notary/v/1.2.2)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.4.3.
+
 ### [Version 1.2.1](https://www.npmjs.com/package/bali-digital-notary/v/1.2.1)
  * Removed `notary.NotarizedDocument` from the index.js file.
  * Added a `notary.api.parseDocument(string)` method to the API to allow the importing of a NotarizedDocument from a string.
@@ -7,7 +10,7 @@
  * Updated the package dependencies to the latests versions of each package.
 
 ### [Version 1.1.3](https://www.npmjs.com/package/bali-digital-notary/v/1.1.3)
- * Updated the package dependency for the `bali-component-framework` to version 1.4.0.
+ * Updated the package dependency on the `bali-component-framework` package to version 1.4.0.
 
 ### [Version 1.1.2](https://www.npmjs.com/package/bali-digital-notary/v/1.1.2)
  * Updated the package dependency for the `bali-component-framework` to version 1.3.0.
