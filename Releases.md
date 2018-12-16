@@ -1,3 +1,7 @@
+### [Version 1.2.7](https://www.npmjs.com/package/bali-digital-notary/v/1.2.7)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.4.9.
+ * The `ecdsa-with-SHA1` signature algorithm is no longer supported by the node/crypto module.  Changed it to use `sha512`.
+
 ### [Version 1.2.6](https://www.npmjs.com/package/bali-digital-notary/v/1.2.6)
  * Updated the package dependency on the `bali-component-framework` package to version 1.4.8.
 
