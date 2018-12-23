@@ -1,3 +1,6 @@
+### [Version 1.3.0](https://www.npmjs.com/package/bali-digital-notary/v/1.3.0)
+ * Changed the elliptic curve algorithm to "prime256v1" also known as "secp256r1". The signature size changed from four lines to two but otherwise, the client code cannot tell the difference once new a new key and certificate have been generated.
+
 ### [Version 1.2.8](https://www.npmjs.com/package/bali-digital-notary/v/1.2.8)
  * Updated the package dependency on the `bali-component-framework` package to version 1.4.10.
 
