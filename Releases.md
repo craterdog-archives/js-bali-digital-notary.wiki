@@ -1,3 +1,6 @@
+### [Version 1.3.5](https://www.npmjs.com/package/bali-digital-notary/v/1.3.5)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.5.1.
+
 ### [Version 1.3.4](https://www.npmjs.com/package/bali-digital-notary/v/1.3.4)
  * Updated the package dependency on the `bali-component-framework` package to version 1.5.0.
  * Changed the packaging build plugin to `webpack` to handle ES6 features especially `const`.
