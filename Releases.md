@@ -1,3 +1,6 @@
+### [Version 1.3.22](https://www.npmjs.com/package/bali-digital-notary/v/1.3.22)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.8.7.
+
 ### [Version 1.3.20](https://www.npmjs.com/package/bali-digital-notary/v/1.3.20)
  * Updated the package dependency on the `bali-component-framework` package to version 1.8.5.
 
