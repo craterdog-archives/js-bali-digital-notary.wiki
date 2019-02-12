@@ -1,3 +1,9 @@
+### [Version 1.4.1](https://www.npmjs.com/package/bali-digital-notary/v/1.4.1)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.9.2.
+ * Added a top level `index.js` file that simplifies the exported API for the digital notary.
+ * Hid the `notary.NotarizedDocument` class from the exported interface.
+ * Integrated the `bali.Exception` class into this module for consistent exception handling.
+
 ### [Version 1.3.24](https://www.npmjs.com/package/bali-digital-notary/v/1.3.24)
  * Updated the package dependency on the `bali-component-framework` package to version 1.8.9.
 
