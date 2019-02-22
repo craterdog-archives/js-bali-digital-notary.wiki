@@ -1,3 +1,13 @@
+### [Version 1.4.2](https://www.npmjs.com/package/bali-digital-notary/v/1.4.2)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.9.3.
+ * Replaced all `throw new Error()` statements with `throw bali.exception()` to make exception handling consistent throughout and much easier to understand what is causing an exception.
+ * Removed the `bali.Reference` version of a document citation to simplify the module.
+ * Changed `notary` interface to use components instead of strings. The generalized interface was nice but confusing since it mixed Bali and non-Bali objects.
+ * Replaced the "one-off" `notary.NotarizedDocument` class with a `bali.Catalog` for consistency.
+ * Changed format of test private key configuration to parameterize the '$tag' and '$version' attributes to be consistent with the public certificate format.
+ * Split out `notary.notarizeComponent()` and `notary.citeDocument()` into two different functions.
+ * Renamed some attributes in notarized documents. Also renamed `notary.notarizeComponent()` to `notary.notarizeDocument()`.
+
 ### [Version 1.4.1](https://www.npmjs.com/package/bali-digital-notary/v/1.4.1)
  * Updated the package dependency on the `bali-component-framework` package to version 1.9.2.
  * Added a top level `index.js` file that simplifies the exported API for the digital notary.
