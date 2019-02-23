@@ -71,11 +71,10 @@ And speaking of document citations, we can create a document citation for the ex
 
 Notice that both the notarized document and each document citation contains a `$protocol` attribute. This is the version of the notarization protocol used by the notary that created the notarized document and document citations.
 
-### Notarized Documents
-TBD...
-
-### Document Citations
-TBD...
+### Module Components
+This module consists of an API that operates on two main Bali Component Framework™ based component types:
+ * [Notarized Document](Notarized-Document) - A catalog component that contain attributes that can be used to authenticate the contents of the document and confirm that the contents have not been modified since the document was notarized.
+ * [Document Citation](Document-Citation) - A catalog component that contains attributes that can be used to retrieve a specific version of a notarized document and verify that the document has not been modified since the citation for it was created.
 
 ### Getting Started
 To install the NodeJS package for this project, execute the following command:
