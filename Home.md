@@ -1,11 +1,10 @@
-## The Bali Digital Notary™
-
 ![Pyramid](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/BaliPyramid.png)
+
+### The Bali Digital Notary™
 
 _**WARNING:**_
 _This project is still in its early stages and the classes and interfaces to the classes are likely to change._
 
-### Overview
 The _Bali Digital Notary™_ project provides an API that facilitates the digital notarization of components created using the [_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki). Notarized documents are at the heart of the [_Bali Nebula™_](https://github.com/craterdog-bali/bali-project-documentation/wiki), a secure, cloud-based operating system.
 
 A notarized document has several attributes that make it easy to electronically verify the authenticity of the component being notarized. These attributes include the following in addition to the actual component:
