@@ -5,9 +5,10 @@ The easiest way to understand notarized documents is to look some examples:
 ```
 [
     $protocol: v1
+    $timestamp: <2019-02-24T22:41:18.843>
     $previous: [
         $protocol: v1
-        $tag: #3K3AFLJNYQ2M3VKFGL3JJYY9CYV5BHSL
+        $tag: #ZFZAGZK4LGVB8PM5CSJXZFAVHQ2QBKNQ
         $version: v2.3
         $digest: '
             JB2NG73VTB957T9TZWT44KRZVQ467KWJ2MSJYT6YW2RQAYQMSR861XGM5ZCD
@@ -15,27 +16,28 @@ The easiest way to understand notarized documents is to look some examples:
         '
     ]
     $component: [
-        $transactionId: #7CX9WQ0MNDKL65H12KYA1LB3XYB02VDR
-        $timestamp: <2019-02-23T00:50:50.185>
+        $transactionId: #3FB7S7B9NN2YTDXWDHJFJ69MXRQCV2AD
+        $timestamp: <2019-02-24T22:41:18.837>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
-        $tag: #3K3AFLJNYQ2M3VKFGL3JJYY9CYV5BHSL
+        $tag: #ZFZAGZK4LGVB8PM5CSJXZFAVHQ2QBKNQ
         $version: v2.4
     )
     $citation: [
         $protocol: v1
-        $tag: #5ZP0WTWWDZGKKX7PRTNB6AJMQYZFPGN8
+        $timestamp: <2019-02-24T22:41:18.821>
+        $tag: #DGVDRJJ51V2QM87FP6F5V79BTJ2G4VTG
         $version: v1
         $digest: '
-            G7FB3NQZV3PY1D7ZLPGYTK68VLPPL4HD1F3RA3LT4X9LKDG87SN404PZCNQ6
-            PQM0AA6L3JNJR5WX0S2QP31V7WG6FBJKRXDZWW27F30
+            S3DD79Q1TBFKC4C6J7GZXP8KB6TFFT210CFLA82H5M90X7GBAP2SXLGP0XSZ
+            CPNAV3FZRBQR1GD5994PJ3A5FLVYXY1SGLKSAZWJYRH
         '
     ]
     $signature: '
-        612H4880P8VKT9SQW5TZNQ901T5DMWTJ83MYM5WMGB5T9MP8YV47XN1XXMAH
-        481F8LA94F2HMG7QHMJYFY2B832B2BZ0VW7FCQ62WB4QK9TX2DGFK0
+        61304880VZ3Y2Y6X9NWQMSCMQ4PBZACNRZPB8L1HDC9P4ZK4SZZAR3CMZFC0
+        4880V18C2VJL19B15SHXJVMVZYZ0V6CSZVF00ZV21DPFAQSYJCGGPPNH
     '
 ]
 ```
