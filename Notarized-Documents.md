@@ -1,7 +1,5 @@
-### Notarized Documents
-
 ### A Quick Example
-The easiest way to understand notarized documents is to look some examples:
+The easiest way to understand notarized documents is to look an example:
 ```
 [
     $protocol: v1
@@ -43,5 +41,14 @@ The easiest way to understand notarized documents is to look some examples:
 ]
 ```
 
-Notice that the notarized document has the three main attributes discussed above: the component being notarized; a digital signature created by the private notary key; and a document citation to the public notary certificate that can be used to validate the notarized document.
+Notice that the notarized document has the following main attributes:
+ * `$protocol` - the version of the notary protocol used to notarized the document
+ * `$timestamp` - a timestamp of when the document was notarized
+ * `$previous` - an optional document citation to the previous version of the notarized document
+ * `$component` - the component being notarized
+ * `$citation` - a document citation to the public notary certificate that can be used to validate the notarized document
+ * `$signature` - a digital signature created by the private notary key
+
+The last two attributes make up the _notary seal_ which can be used to verify the authenticity of the document.
+
 
