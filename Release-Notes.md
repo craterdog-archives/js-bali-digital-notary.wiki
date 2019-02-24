@@ -1,3 +1,8 @@
+### [Version 1.4.3](https://www.npmjs.com/package/bali-digital-notary/v/1.4.3)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.9.4.
+ * Removed the `V1` string from the `v1/` classes so that the version number isn't used in the `notary.DigitalNotary` method implementations.
+ * Renamed the `$function` exception attribute to `$procedure` since it is a more general term for a function or method.
+
 ### [Version 1.4.2](https://www.npmjs.com/package/bali-digital-notary/v/1.4.2)
  * Updated the package dependency on the `bali-component-framework` package to version 1.9.3.
  * Replaced all `throw new Error()` statements with `throw bali.exception()` to make exception handling consistent throughout and much easier to understand what is causing an exception.
