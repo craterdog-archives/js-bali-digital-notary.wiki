@@ -5,7 +5,7 @@ The following diagram shows the architecture of the digital notary project.
 The notary API provides a unified interface into the digital notary that allows a client application to perform common digital notarization functions including:
  * digitally notarize (sign) a document using a private key such that the authenticity of the notarized document can be proven later on
  * verify the notary seal (digital signature) on a notarized document using the public certificate that corresponds to the private key that notarized the document
- * create a document citation for a notarized document
+ * create a document citation that references a notarized document in a way that ensures the document cannot change later on without the changes being detected
  * verify that a cited document hasn't changed since the document citation was created
  * encrypt a message using a public certificate
  * decrypting a message using the private key that corresponds to the public certificate that encrypted it
