@@ -42,17 +42,3 @@ The easiest way to understand notarized documents is to look some examples:
 
 Notice that the notarized document has the three main attributes discussed above: the component being notarized; a digital signature created by the private notary key; and a document citation to the public notary certificate that can be used to validate the notarized document.
 
-And speaking of document citations, we can create a document citation for the example notarized document:
-```
-[
-    $protocol: v1
-    $tag: #3K3AFLJNYQ2M3VKFGL3JJYY9CYV5BHSL
-    $version: v2.4
-    $digest: '
-        SAYP6H5KLZK12FCTZ4G8VT416WBMRW5VCS6V5ALX7LZD1Y6X7SYTT0FPRRAP
-        ZAG8A5V0FBKCC0J0AFT21J654RLQNMF3PNX2FKH4VK0
-    '
-```
-
-Notice that both the notarized document and each document citation contains a `$protocol` attribute. This is the version of the notarization protocol used by the notary that created the notarized document and document citations.
-
