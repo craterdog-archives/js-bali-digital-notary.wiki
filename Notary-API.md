@@ -3,12 +3,12 @@ The following diagram shows the architecture of the digital notary project.
 ![Architecture](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryArchitecture.png)
 
 The notary API provides a unified interface into the digital notary that allows a client application to perform common digital notarization functions including:
- * digitally notarizing a document using a private key
- * verifying the notary seal (digital signature) on a notarized document using the corresponding public certificate
- * creating a document citation for a notarized document
- * verifying that a cited document hasn't changed since the document citation was created
- * encrypting a message using a public certificate
- * decrypting a message using the corresponding private key
+ * digitally notarize (sign) a document using a private key such that the authenticity of the notarized document can be proven later on
+ * verify the notary seal (digital signature) on a notarized document using the public certificate that corresponds to the private key that notarized the document
+ * create a document citation for a notarized document
+ * verify that a cited document hasn't changed since the document citation was created
+ * encrypt a message using a public certificate
+ * decrypting a message using the private key that corresponds to the public certificate that encrypted it
 
 The implementation of these functions is divided into modules, one for the functions that use a public certificate, and the other for the functions that require access to the private key.
 
