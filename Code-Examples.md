@@ -3,7 +3,7 @@ The following _NodeJS_ session shows a simple example covering a typical scenari
 ```
 // import required modules
 const bali = require('bali-component-framework');
-const notary = require('./').api('test/config/');
+const notary = require('bali-digital-notary').api();
 
 // generate a new public-private key pair
 const certificateDocument = notary.generateKeys();
