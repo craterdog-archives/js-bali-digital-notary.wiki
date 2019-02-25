@@ -41,14 +41,12 @@ The easiest way to understand notarized documents is to look an example:
 ]
 ```
 
-Notice that the notarized document has the following main attributes:
- * `$protocol` - the version of the notary protocol used to notarized the document
- * `$timestamp` - a timestamp of when the document was notarized
- * `$previous` - an optional document citation to the previous version of the notarized document
- * `$component` - the component being notarized
- * `$citation` - a document citation to the public notary certificate that can be used to validate the notarized document
- * `$signature` - a digital signature created by the private notary key
+Notice that the notarized document has the following primary attributes:
+ * `$protocol` - This attribute captures the version of the notary protocol that was used to notarized the document.
+ * `$timestamp` - This attribute records the date and time (in UTC) the document was notarized.
+ * `$previous` - This optional attribute is a document citation that references the previous version of the notarized document.
+ * `$component` - This attribute is the Bali component that makes up the main content of the document being notarized.
+ * `$citation` - This attribute is a document citation that references the public notary certificate which can be used to validate the authenticity of the notarized document.
+ * `$signature` - This attribute is a digital signature of the document that was created using the private notary key of the party that notarized the document.
 
-The last two attributes make up the _notary seal_ which can be used to verify the authenticity of the document.
-
-
+The last two attributes make up the _notary seal_ which can be used to verify the authenticity of the document at any time using the notary certificate referenced by the `$citation` attribute. If the citation reference a different notary certificate, or the contents of the notarized document have been modified since it was notarized, the `$signature` attribute will not match and the notarized document is not authentic.
