@@ -45,7 +45,7 @@ Notice that the notarized document has the following primary attributes:
  * `$protocol` - This attribute captures the version of the notary protocol that was used to notarized the document.
  * `$timestamp` - This attribute records the date and time (in UTC) the document was notarized.
  * `$previous` - This optional attribute is a document citation that references the previous version of the notarized document.
- * `$component` - This attribute is the Bali component that makes up the main content of the document being notarized.
+ * `$component` - This attribute is the Bali component that makes up the main content of the document being notarized. It can even be another notarized document that is nested inside the main document implying that the original document was notarized multiple times using different notary keys.
  * `$citation` - This attribute is a document citation that references the public notary certificate which can be used to validate the authenticity of the notarized document.
  * `$signature` - This attribute is a digital signature of the document that was created using the private notary key of the party that notarized the document.
 
