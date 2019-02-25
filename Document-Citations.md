@@ -1,7 +1,5 @@
-### Document Citationss
-
 ### A Quick Example
-The easiest way to understand document citations is to look some examples:
+The easiest way to understand document citations is to look an example:
 ```
 [
     $protocol: v1
@@ -15,5 +13,11 @@ The easiest way to understand document citations is to look some examples:
 ]
 ```
 
-Notice that both the notarized document and each document citation contains a `$protocol` attribute. This is the version of the notarization protocol used by the notary that created the notarized document and document citations.
+Document citations are used to reference a notarized document in a way that ensures that the notarized document cannot be changed after the citation was created without the changes being detected. Each document citation has the following primary attributes:
+ * `$protocol` - This attribute captures the version of the notary protocol that was used to generate the citation.
+ * `$timestamp` - This attribute records the date and time (in UTC) the document citation was generated.
+ * `$tag` - This attribute uniquely identifies the cited document.
+ * `$version` - This attribute determines which version of the notarized document was cited.
+ * `$digest` - This attribute captures a unique _fingerprint_ for the cited document that can be reproduced at any time to verify that the contents of the document have not changed.
 
+The digital notary uses a special algorithm when generating the `$digest` attribute that makes it so that if even a single character is changed in the referenced document, the `$digest` attributes is completely different.
