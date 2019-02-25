@@ -1,3 +1,6 @@
+### [Version 1.4.4](https://www.npmjs.com/package/bali-digital-notary/v/1.4.4)
+ * Refactored the code so that it will be easier to add new versions of the notary protocol and support multiple versions at the same time.
+
 ### [Version 1.4.3](https://www.npmjs.com/package/bali-digital-notary/v/1.4.3)
  * Updated the package dependency on the `bali-component-framework` package to version 1.9.4.
  * Removed the `V1` string from the `v1/` classes so that the version number isn't used in the `notary.DigitalNotary` method implementations.
