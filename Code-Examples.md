@@ -8,6 +8,8 @@ const notary = require('bali-digital-notary').api(account, 'test/config/');
 
 // generate a new public-private key pair
 const certificateDocument = notary.generateKeys();
+
+// print the notary certificate document to the console as a Bali document
 console.log('certificate document: ' + certificateDocument);
   certificate document: [
       $protocol: v1
@@ -33,6 +35,21 @@ console.log('certificate document: ' + certificateDocument);
 // extract the notary certificate
 const notaryCertificate = certificateDocument.getValue('$component');
 
+// print the notary certificate to the console as a Bali document
+console.log('notary certificate: ' + notaryCertificate);
+  notary certificate: [
+        $protocol: v1
+        $timestamp: <2019-02-26T20:08:01.288>
+        $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
+        $publicKey: '
+            0JJ9103APWMBRR34Q9YBT50JK8B9X50B33HFA73J259SL51X9YRCZM6CX8Y6
+            14SATAA96D718LST0MFJAX8APJM8FNLB85HHBZ0STWS7
+        '
+    ](
+        $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
+        $version: v1
+    )
+
 // create a transaction
 const transaction = bali.catalog({
     $transactionId: bali.tag(),  // generate a new unique tag
@@ -44,6 +61,8 @@ const transaction = bali.catalog({
 
 // notarize the transaction with the private notary key
 const transactionDocument = notary.notarizeDocument(transaction);
+
+// print the notarized transaction document to the console as a Bali document
 console.log('transaction document: ' + transactionDocument);
   transaction document: [
       $protocol: v1
@@ -80,6 +99,8 @@ notary.documentIsValid(transactionDocument, notaryCertificate);
 
 // generate a document citation for the notarized transaction
 const transactionCitation = notary.citeDocument(transactionDocument);
+
+// print the transaction citation to the console as a Bali document
 console.log('transaction citation: ' + transactionCitation);
   transaction citation: [
       $protocol: v1
