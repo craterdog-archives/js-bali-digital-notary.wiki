@@ -118,7 +118,8 @@ notary.documentMatches(transactionDocument, transactionCitation);
   true
 
 // encrypt a message using the public key in the notary certificate
-const aem = notary.encryptMessage('"This is a top secret message! Shhh..."', notaryCertificate);
+var message = bali.text('This is a top secret message! Shhh...');
+const aem = notary.encryptMessage(message, notaryCertificate);
 
 // print the authenticated encrypted message to the console as a Bali document
 console.log('aem: ' + aem);
@@ -138,7 +139,7 @@ console.log('aem: ' + aem);
   ]
 
 // decrypt the authenticated encrypted message using the private notary key
-const message = notary.decryptMessage(aem);
+message = notary.decryptMessage(aem);
 
 // print the decrypted message to the console as a Bali document
 console.log('message: ' + message);
