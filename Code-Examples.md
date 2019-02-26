@@ -4,7 +4,7 @@ The following _nodejs_ session shows a simple example covering a typical scenari
 // import required modules
 const bali = require('bali-component-framework');
 const account = bali.tag();  // generate a new account tag
-const notary = require('bali-digital-notary').api(account, 'test/config/');
+const notary = require('bali-digital-notary').api(account);
 
 // generate a new public-private key pair
 const certificateDocument = notary.generateKeys();
