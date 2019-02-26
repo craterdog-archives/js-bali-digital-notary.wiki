@@ -116,4 +116,32 @@ console.log('transaction citation: ' + transactionCitation);
 // prove the notarized document matches the document citation
 notary.documentMatches(transactionDocument, transactionCitation);
   true
+
+// encrypt a message using the public key in the notary certificate
+const aem = notary.encryptMessage('"This is a top secret message! Shhh..."', notaryCertificate);
+
+// print the authenticated encrypted message to the console as a Bali document
+console.log('aem: ' + aem);
+  aem: [
+      $protocol: v1
+      $timestamp: <2019-02-26T20:30:13.751>
+      $seed: '
+          0HP12TQNZ45NPDN64QCQZ4CQVPZ9MTNP2G8C7F02R27JDTDTSTXV3TV3X7KJ
+          60F3XMPDDQSA7X835C26YZW0NG4BBSA0ZWND6V9HKYBT
+      '
+      $iv: 'JBR39S3YNCTJBBKGM75H'
+      $auth: '3WSR2V2D2Z27S8803FRMTW9T3R'
+      $ciphertext: '
+          D9GVJWZLRLP0ZCFTAGQXK8ZYLZACV815BC5LBXANV9AG8WQNP7MVHVPT3YR7
+          1H0
+      '
+  ]
+
+// decrypt the authenticated encrypted message using the private notary key
+const message = notary.decryptMessage(aem);
+
+// print the decrypted message to the console as a Bali document
+console.log('message: ' + message);
+  message: "This is a top secret message! Shhh..."
+
 ```
