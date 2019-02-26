@@ -1,3 +1,8 @@
+### [Version 1.4.7](https://www.npmjs.com/package/bali-digital-notary/v/1.4.7)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.9.5.
+ * Cleaned up the configuration management (especially when a test directory is specified) to make it simpler.
+ * Added an `account` tag parameter to the constructor for the API. The account tag will link each instance of the notary API to a specific paid account within the Bali Nebula™.
+
 ### [Version 1.4.4](https://www.npmjs.com/package/bali-digital-notary/v/1.4.4)
  * Refactored the code so that it will be easier to add new versions of the notary protocol and support multiple versions at the same time.
 
