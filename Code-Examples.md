@@ -1,38 +1,34 @@
 ### A Quick Example
-The following _NodeJS_ session shows a simple example covering a typical scenario using the _Bali Digital Notary™_.
+The following _nodejs_ session shows a simple example covering a typical scenario using the _Bali Digital Notary™_.
 ```
 // import required modules
 const bali = require('bali-component-framework');
-const notary = require('bali-digital-notary').api();
+const account = bali.tag();  // generate a new account tag
+const notary = require('bali-digital-notary').api(account, 'test/config/');
 
 // generate a new public-private key pair
 const certificateDocument = notary.generateKeys();
 console.log('certificate document: ' + certificateDocument);
-certificate document: [
-    $protocol: v1
-    $timestamp: <2019-02-25T17:41:21.174>
-    $component: [
-        $protocol: v1
-        $timestamp: <2019-02-25T17:41:21.171>
-        $publicKey: '
-            0KFPZ709GH7GP10R97WN2TBWAQ34YBL3MSJX24LNZBB63ZPAC7VLWL01FFBM
-            B4H6K9HHR6WZ0ZZ4DBWGLB5AD0AZDTX7XPR8CVV3M64S
-        '
-    ](
-        $tag: #2K8XAFAD3BXZ5FJHN573Q2P36SANJRQQ
-        $version: v2
-    )
-    $citation: [
-        $protocol: v1
-        $timestamp: <2019-02-25T17:41:21.173>
-        $tag: #2K8XAFAD3BXZ5FJHN573Q2P36SANJRQQ
-        $version: v2
-    ]
-    $signature: '
-        612H4830RT4MQKGD3FBQR2C1Y0QCKVSRSFWYP3Z7297GWTL72AVWSXS33W12
-        204XQZ6VJR7FCV3L7P0GNM44ZVP8D5BJXRCBDYSNR2RW5KPJQ7CJ98
-    '
-]
+  certificate document: [
+      $protocol: v1
+      $timestamp: <2019-02-26T20:08:01.291>
+      $component: [
+          $protocol: v1
+          $timestamp: <2019-02-26T20:08:01.288>
+          $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
+          $publicKey: '
+              0JJ9103APWMBRR34Q9YBT50JK8B9X50B33HFA73J259SL51X9YRCZM6CX8Y6
+              14SATAA96D718LST0MFJAX8APJM8FNLB85HHBZ0STWS7
+          '
+      ](
+          $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
+          $version: v1
+      )
+      $signature: '
+          612H4880K38RF3CLDQNFLBCRR6NGKNR6V273Y0P3ZD0SFALAY9GY932V27A0
+          480NB20T3SPAGQ7XAYTT3DY4X97R6AYRM5YBS8J877QSZRAZQX4SF0
+      '
+  ]
 
 // extract the notary certificate
 const notaryCertificate = certificateDocument.getValue('$component');
@@ -49,54 +45,54 @@ const transaction = bali.catalog({
 // notarize the transaction with the private notary key
 const transactionDocument = notary.notarizeDocument(transaction);
 console.log('transaction document: ' + transactionDocument);
-transaction document: [
-    $protocol: v1
-    $timestamp: <2019-02-25T17:41:21.239>
-    $component: [
-        $transactionId: #ZA1RK1MBLGLNAW5Q1485QNP873GRJXHV
-        $timestamp: <2019-02-25T17:41:21.230>
-        $consumer: "Derk Norton"
-        $merchant: <https://www.starbucks.com/>
-        $amount: 4.95
-    ](
-        $tag: #3MZHTNWY9RWA1WMTW5MSLPDAK8347F9Q
-        $version: v1
-    )
-    $citation: [
-        $protocol: v1
-        $timestamp: <2019-02-25T17:41:21.182>
-        $tag: #2K8XAFAD3BXZ5FJHN573Q2P36SANJRQQ
-        $version: v2
-        $digest: '
-            PYSQPZF6L1X7D4HD3SS7M1VL43B8ACZDBCXMHGWN491J43MDZH52RWWAPKRH
-            8TY5SCSP6BF6RB1KXZGPC28PP5RW9X6BF1W46HMC1S0
-        '
-    ]
-    $signature: '
-        61304880ZC8CGFN3C9BWAP0LMXD3K91QN0CQ4562MQZWY9SM9H4BRV53D5BH
-        4880MJMVT5Z8SQC9XM7VDB575V3B1A66393BRDFW67K4LBQ8A688FA6H
-    '
-]
+  transaction document: [
+      $protocol: v1
+      $timestamp: <2019-02-26T20:08:01.357>
+      $component: [
+          $transactionId: #GSMXFXH8P1G8V3NB999882MGM87R7WNQ
+          $timestamp: <2019-02-26T20:08:01.346>
+          $consumer: "Derk Norton"
+          $merchant: <https://www.starbucks.com/>
+          $amount: 4.95
+      ](
+          $tag: #1W6MM5AXMLG0LND1X73A1T458X3AD1GB
+          $version: v1
+      )
+      $citation: [
+          $protocol: v1
+          $timestamp: <2019-02-26T20:08:01.304>
+          $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
+          $version: v1
+          $digest: '
+              BS6STNVH69N759XF328YM98TQAXGZDRCP5KZFYNBW1CJS2R1ADM4F3V83183
+              J4TWDH8VC7CD4H9YW5NBTN37M503HDMKP750L02Z460
+          '
+      ]
+      $signature: '
+          61204803X8XBKZA0H9NKDX6HY8FGT29JM76CPWCFV03VA5WHGMHR45KJ7W12
+          0QRA6V5DP8L4ZGHLP5VWTX7KKSKRCFKHF87QPH0ZBHJ531N7XGGC
+      '
+  ]
 
 // prove the notarized transaction is authentic using the notary certificate
 notary.documentIsValid(transactionDocument, notaryCertificate);
-true
+  true
 
 // generate a document citation for the notarized transaction
 const transactionCitation = notary.citeDocument(transactionDocument);
 console.log('transaction citation: ' + transactionCitation);
-transaction citation: [
-    $protocol: v1
-    $timestamp: <2019-02-25T17:41:21.281>
-    $tag: #3MZHTNWY9RWA1WMTW5MSLPDAK8347F9Q
-    $version: v1
-    $digest: '
-        CQ34T25435X7D0GCALQ4YV3FVD09P20AZ2N3TN0250XAKA3SRVT2QRA09KYM
-        CYM68BSXT3F73WWRDKL2P5WX819K7WLJS800A42X9CH
-    '
-]
+  transaction citation: [
+      $protocol: v1
+      $timestamp: <2019-02-26T20:08:01.387>
+      $tag: #1W6MM5AXMLG0LND1X73A1T458X3AD1GB
+      $version: v1
+      $digest: '
+          2CXJ3KC3Q8GW4K4CTN775T64J4KNZ97SY7DBFWCFMP0YHRZ313PRVRMFPT0Q
+          T5RBDGLYXB3RCX7K6H40G374NFYZRKFC22JS2ZHK3R8
+      '
+  ]
 
 // prove the notarized document matches the document citation
 notary.documentMatches(transactionDocument, transactionCitation);
-true
+  true
 ```
