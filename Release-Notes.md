@@ -1,3 +1,7 @@
+### [Version 1.4.8](https://www.npmjs.com/package/bali-digital-notary/v/1.4.8)
+ * Updated the package dependency on the `bali-component-framework` package to version 1.9.6.
+ * Added the full implementation for the `CloudRepository` class.
+
 ### [Version 1.4.7](https://www.npmjs.com/package/bali-digital-notary/v/1.4.7)
  * Updated the package dependency on the `bali-component-framework` package to version 1.9.5.
  * Cleaned up the configuration management (especially when a test directory is specified) to make it simpler.
