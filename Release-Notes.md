@@ -1,3 +1,6 @@
+### [Version 1.5.0](https://www.npmjs.com/package/bali-digital-notary/v/1.5.0)
+ * Removed the leading `#` character from the filenames generated from tags to make them more URL friendly. Since this changes the underlying filestructure naming conventions the package version was bumped to 1.5.0.
+
 ### [Version 1.4.8](https://www.npmjs.com/package/bali-digital-notary/v/1.4.8)
  * Updated the package dependency on the `bali-component-framework` package to version 1.9.6.
 
