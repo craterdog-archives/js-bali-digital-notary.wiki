@@ -137,7 +137,7 @@ console.log('transaction citation: ' + transactionCitation);
 The following code shows how to verify that the document cited by a citation has not changed since it was cited. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized document matches the document citation
-await notary.documentMatches(transactionDocument, transactionCitation);
+await notary.citationMatches(transactionCitation, transactionDocument);
   true
 ```
 
