@@ -10,7 +10,6 @@ const notary = require('bali-digital-notary').api(account);
 ### An Example Scenario
 The following _nodejs_ session shows a typical scenario using the _Bali Digital Notary™_. This code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
 ```
-
 // initialize the notary API
 await notary.initializeAPI();
 
