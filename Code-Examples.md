@@ -1,13 +1,21 @@
-### A Quick Example
-The following _nodejs_ session shows a simple example covering a typical scenario using the _Bali Digital Notary™_.
+### Importing the Modules
+The following _nodejs_ session shows a typical set of imports for using the _Bali Digital Notary™_.
 ```
 // import required modules
 const bali = require('bali-component-framework');
-const account = bali.tag();  // generate a new account tag
+const account = bali.tag();  // generate a new account tag (or retrieve an existing account tag)
 const notary = require('bali-digital-notary').api(account);
+```
+
+### An Example Scenario
+The following _nodejs_ session shows a typical scenario using the _Bali Digital Notary™_. This code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
+```
+
+// initialize the notary API
+await notary.initializeAPI();
 
 // generate a new public-private key pair
-const certificateDocument = notary.generateKeys();
+const certificateDocument = await notary.generateKeyPair();
 
 // print the notary certificate document to the console as a Bali document
 console.log('certificate document: ' + certificateDocument);
@@ -60,7 +68,7 @@ const transaction = bali.catalog({
 });
 
 // notarize the transaction with the private notary key
-const transactionDocument = notary.notarizeDocument(transaction);
+const transactionDocument = await notary.notarizeDocument(transaction);
 
 // print the notarized transaction document to the console as a Bali document
 console.log('transaction document: ' + transactionDocument);
@@ -94,11 +102,11 @@ console.log('transaction document: ' + transactionDocument);
   ]
 
 // prove the notarized transaction is authentic using the notary certificate
-notary.documentIsValid(transactionDocument, notaryCertificate);
+await notary.documentIsValid(transactionDocument, notaryCertificate);
   true
 
 // generate a document citation for the notarized transaction
-const transactionCitation = notary.citeDocument(transactionDocument);
+const transactionCitation = await notary.citeDocument(transactionDocument);
 
 // print the transaction citation to the console as a Bali document
 console.log('transaction citation: ' + transactionCitation);
@@ -114,12 +122,12 @@ console.log('transaction citation: ' + transactionCitation);
   ]
 
 // prove the notarized document matches the document citation
-notary.documentMatches(transactionDocument, transactionCitation);
+await notary.documentMatches(transactionDocument, transactionCitation);
   true
 
 // encrypt a message using the public key in the notary certificate
 var message = bali.text('This is a top secret message! Shhh...');
-const aem = notary.encryptMessage(message, notaryCertificate);
+const aem = await notary.encryptMessage(message, notaryCertificate);
 
 // print the authenticated encrypted message to the console as a Bali document
 console.log('aem: ' + aem);
@@ -139,7 +147,7 @@ console.log('aem: ' + aem);
   ]
 
 // decrypt the authenticated encrypted message using the private notary key
-message = notary.decryptMessage(aem);
+message = await notary.decryptMessage(aem);
 
 // print the decrypted message to the console as a Bali document
 console.log('message: ' + message);
