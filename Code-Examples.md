@@ -5,7 +5,6 @@ The following code shows a typical set of imports for using the _Bali Digital No
 const bali = require('bali-component-framework');
 const account = getAccount() || bali.tag();  // new account
 const notary = require('bali-digital-notary').api(account);
-
 ```
 
 ### Generating a Key Pair
@@ -57,7 +56,6 @@ console.log('notary certificate: ' + notaryCertificate);
         $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
         $version: v1
     )
-
 ```
 
 ### Notarizing a Document
@@ -105,7 +103,6 @@ console.log('transaction document: ' + transactionDocument);
           0QRA6V5DP8L4ZGHLP5VWTX7KKSKRCFKHF87QPH0ZBHJ531N7XGGC
       '
   ]
-
 ```
 
 ### Verify a Notarized Document
@@ -114,7 +111,6 @@ The following code shows how to verify the authenticity of a notarized document.
 // prove the notarized transaction is authentic using the notary certificate
 await notary.documentIsValid(transactionDocument, notaryCertificate);
   true
-
 ```
 
 ### Cite a Document
@@ -135,7 +131,6 @@ console.log('transaction citation: ' + transactionCitation);
           T5RBDGLYXB3RCX7K6H40G374NFYZRKFC22JS2ZHK3R8
       '
   ]
-
 ```
 
 ### Verify a Citation
@@ -144,7 +139,6 @@ The following code shows how to verify that the document cited by a citation has
 // prove the notarized document matches the document citation
 await notary.documentMatches(transactionDocument, transactionCitation);
   true
-
 ```
 
 ### Encrypt a Component
@@ -170,7 +164,6 @@ console.log('aem: ' + aem);
           1H0
       '
   ]
-
 ```
 
 ### Decrypt an Encrypted Component
@@ -182,5 +175,4 @@ message = await notary.decryptMessage(aem);
 // print the decrypted message to the console as a Bali document
 console.log('message: ' + message);
   message: "This is a top secret message! Shhh..."
-
 ```
