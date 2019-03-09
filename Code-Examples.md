@@ -1,14 +1,15 @@
 ### Importing the Modules
-The following _nodejs_ session shows a typical set of imports for using the _Bali Digital Notary™_.
+The following code shows a typical set of imports for using the _Bali Digital Notary™_.
 ```
 // import required modules
 const bali = require('bali-component-framework');
-const account = bali.tag();  // generate a new account tag (or retrieve an existing account tag)
+const account = getAccount() || bali.tag();  // new account
 const notary = require('bali-digital-notary').api(account);
+
 ```
 
-### An Example Scenario
-The following _nodejs_ session shows a typical scenario using the _Bali Digital Notary™_. This code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
+### Generating a Key Pair
+The following code shows how to initialize the API and generate a new public-private key pair. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
 ```
 // initialize the notary API
 await notary.initializeAPI();
@@ -57,6 +58,11 @@ console.log('notary certificate: ' + notaryCertificate);
         $version: v1
     )
 
+```
+
+### Notarizing a Document
+The following code shows how to create and notarize a transaction document. Notice that this code too must be run within an asynchronous function since it makes calls on the notary API.
+```
 // create a transaction
 const transaction = bali.catalog({
     $transactionId: bali.tag(),  // generate a new unique tag
@@ -100,10 +106,20 @@ console.log('transaction document: ' + transactionDocument);
       '
   ]
 
+```
+
+### Verify a Notarized Document
+The following code shows how to verify the authenticity of a notarized document. Again, this code must be run within an asynchronous function.
+```
 // prove the notarized transaction is authentic using the notary certificate
 await notary.documentIsValid(transactionDocument, notaryCertificate);
   true
 
+```
+
+### Cite a Document
+The following code shows how to create a citation to a document. Again, this code must be run within an asynchronous function.
+```
 // generate a document citation for the notarized transaction
 const transactionCitation = await notary.citeDocument(transactionDocument);
 
@@ -120,10 +136,20 @@ console.log('transaction citation: ' + transactionCitation);
       '
   ]
 
+```
+
+### Verify a Citation
+The following code shows how to verify that the document cited by a citation has not changed since it was cited. Again, this code must be run within an asynchronous function.
+```
 // prove the notarized document matches the document citation
 await notary.documentMatches(transactionDocument, transactionCitation);
   true
 
+```
+
+### Encrypt a Component
+The following code shows how to encrypt a component using the public notary certificate of the account that will be able to decrypt it. Again, this code must be run within an asynchronous function.
+```
 // encrypt a message using the public key in the notary certificate
 var message = bali.text('This is a top secret message! Shhh...');
 const aem = await notary.encryptMessage(message, notaryCertificate);
@@ -145,6 +171,11 @@ console.log('aem: ' + aem);
       '
   ]
 
+```
+
+### Decrypt an Encrypted Component
+The following code shows how to decrypt an authenticated encrypted message using the private notary key associated with the public notary certificate that was used to encrypt it. Again, this code must be run within an asynchronous function.
+```
 // decrypt the authenticated encrypted message using the private notary key
 message = await notary.decryptMessage(aem);
 
