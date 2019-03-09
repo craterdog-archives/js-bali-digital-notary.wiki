@@ -105,7 +105,7 @@ console.log('transaction document: ' + transactionDocument);
   ]
 ```
 
-### Verify a Notarized Document
+### Verifying a Notarized Document
 The following code shows how to verify the authenticity of a notarized document. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized transaction is authentic using the notary certificate
@@ -113,7 +113,7 @@ await notary.documentIsValid(transactionDocument, notaryCertificate);
   true
 ```
 
-### Cite a Document
+### Citing a Notarized Document
 The following code shows how to create a citation to a document. Again, this code must be run within an asynchronous function.
 ```
 // generate a document citation for the notarized transaction
@@ -133,7 +133,7 @@ console.log('transaction citation: ' + transactionCitation);
   ]
 ```
 
-### Verify a Citation
+### Verifying a Document Citation
 The following code shows how to verify that the document cited by a citation has not changed since it was cited. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized document matches the document citation
@@ -141,7 +141,7 @@ await notary.citationMatches(transactionCitation, transactionDocument);
   true
 ```
 
-### Encrypt a Component
+### Encrypting a Component
 The following code shows how to encrypt a component using the public notary certificate of the account that will be able to decrypt it. Again, this code must be run within an asynchronous function.
 ```
 // encrypt a message using the public key in the notary certificate
@@ -166,7 +166,7 @@ console.log('aem: ' + aem);
   ]
 ```
 
-### Decrypt an Encrypted Component
+### Decrypting an Encrypted Component
 The following code shows how to decrypt an authenticated encrypted message using the private notary key associated with the public notary certificate that was used to encrypt it. Again, this code must be run within an asynchronous function.
 ```
 // decrypt the authenticated encrypted message using the private notary key
