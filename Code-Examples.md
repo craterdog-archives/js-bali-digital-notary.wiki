@@ -7,8 +7,8 @@ const account = getAccount() || bali.tag();  // new account
 const notary = require('bali-digital-notary').api(account);
 ```
 
-### Generating a Key Pair
-The following code shows how to initialize the API and generate a new public-private key pair. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
+### Generating a Notary Key
+The following code shows how to initialize the API and generate a new notary key. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
 ```
 // initialize the notary API
 await notary.initializeAPI();
