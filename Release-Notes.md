@@ -1,3 +1,6 @@
+### [Version 1.6.2](https://www.npmjs.com/package/bali-digital-notary/v/1.6.2)
+ * Renamed `notary.publicAPI()` back to `notary.api()` since it represents the full API not just the public API.
+
 ### [Version 1.6.1](https://www.npmjs.com/package/bali-digital-notary/v/1.6.1)
  * Fixed a typo in the README.md file.
  * Added missing documentation to the index.js file. 
