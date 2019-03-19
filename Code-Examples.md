@@ -4,7 +4,7 @@ The following code shows a typical set of imports for using the _Bali Digital No
 // import required modules
 const bali = require('bali-component-framework');
 const account = getAccount() || bali.tag();  // new account
-const notary = require('bali-digital-notary').privateAPI(account);
+const notary = require('bali-digital-notary').api(account);
 ```
 
 ### Generating a Key Pair
