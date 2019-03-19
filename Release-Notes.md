@@ -1,3 +1,9 @@
+### [Version 1.6.1](https://www.npmjs.com/package/bali-digital-notary/v/1.6.1)
+ * Fixed a typo in the README.md file.
+ * Added missing documentation to the index.js file. 
+ * Refactored the digital notary API to provide two separate APIs: one public API that does not depend on a key pair; and one private that does.
+ * Created software security module (SSM) and hardware security module (HSM) modules that implement identical interfaces. The SSM can be used for testing or for a service running in the cloud.  The HSM is for use by a local client.
+
 ### [Version 1.6.0](https://www.npmjs.com/package/bali-digital-notary/v/1.6.0)
  * Modified the notary API to be asynchronous since it depends on an external device (the HSM).
  * Added robust argument validation to the notary API and integrated with the latest version of the `bali.exception()` interface.
