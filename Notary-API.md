@@ -3,9 +3,9 @@ The following diagram shows the architecture of the digital notary project.
 ![Architecture](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryArchitecture.png)
 
 The _Notary API_ provides a unified interface into a _Bali Digital Notary™_ that allows a client application to perform common digital notarization functions including the following:
- * Digitally notarize (sign) a document using a private notary key such that the authenticity of the notarized document can be verified by anyone at a later time.
- * Verify that the notary seal (digital signature) on a notarized document is authentic using the public certificate that corresponds to the private notary key used to notarized the document.
- * Create a document citation that references a notarized document in a way that ensures that the document cannot be modified without the changes being detected.
+ * Digitally _notarize_ (sign) a document using a private _notary key_ such that the authenticity of the notarized document can be verified by anyone at a later time.
+ * Verify that the _notary seal_ (digital signature) on a notarized document is authentic using the publicly available _notary certificate_ that corresponds to the private notary key used to notarized the document.
+ * Create a _document citation_ that references a notarized document in a way that ensures that the document cannot be modified without the changes being detected.
  * Verify that a cited document hasn't changed since the document citation was created.
  * Encrypt a document using the publicly available notary certificate associated with the intended recipient of the document.
  * Decrypt an encrypted document using your private notary key that corresponds to the publicly available notary certificate that encrypted the document.
@@ -14,7 +14,7 @@ The implementation of these functions is provided by security modules:
  * **Hardware Security Module (HSM)** - This module implements all of the security functions in a separate, tamper-proof hardware device. The private notary key is generated on this device and never leaves this device.
  * **Software Security Module (SSM)** - This module is implemented as a software library and provides all of the same security functions as the HSM including key management. Since it is in a software library, it is vulnerable to attack and should only be used for testing purposes.
 
-Over time, the security protocol used by the digital notary modules will likely evolve due to security issues being addressed in specific algorithms or as larger key sizes become necessary. The notary API supports the ability to add new versions of the protocol while still handling public notary certificate based requests that depend on earlier versions of the protocol.  All private notary key based requests must use the latest version of the protocol to enforce maximum security compliance.
+Over time, the security protocol used by the digital notary modules will likely evolve due to security issues being addressed in specific algorithms or as larger key sizes become necessary. The notary API supports the ability to add new versions of the protocol while still handling notary certificate based requests that depend on earlier versions of the protocol.  All private notary key based requests must use the latest version of the protocol to enforce maximum security compliance.
 
 The current version (v1) of the notary protocol uses the following algorithms:
 ```
