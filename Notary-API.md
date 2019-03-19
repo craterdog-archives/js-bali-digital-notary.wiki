@@ -31,3 +31,12 @@ The following UML class diagram shows the details of each function provided by t
 ![Interface](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryInterface.png)
 
 It also shows the attributes associated with some of the key component types that make up the API. Note, in reality, there are no corresponding JavaScript classes for these component types. Rather, each is implemented using a `bali.Catalog` class with the specified attributes. Also, the diagram shows the `NotaryCertificate` inheriting from the `NotarizedDocument`. In reality, the `NotaryCertificate` is just an example of a `NotarizedDocument` whose component attribute is another `bali.Catalog` with the attributes shown.
+
+### Public Certificate Interface
+A subset of the full digital notary interface is provided by this module for client applications that only need to be able to perform the security functions that involve publicly available notary certificates and keyless hashing algorithms. This includes the following functions:
+ * `citeDocument(document)`
+ * `citationMatches(citation, document)`
+ * `documentIsValid(document, certificate)`
+ * `encryptDocument(document, certificate)`
+
+Since no private notary key is involved the software security module (SSM) is used to implement this interface. This allows services running in the cloud to use it without the need for a hardware security module (HSM).
