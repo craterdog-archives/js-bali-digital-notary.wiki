@@ -4,7 +4,7 @@ The following code shows a typical set of imports for using the _Bali Digital No
 // import required modules
 const bali = require('bali-component-framework');
 const account = getAccount() || bali.tag();  // new account
-const notary = require('bali-digital-notary').api(account);
+const notary = require('bali-digital-notary').privateAPI(account);
 ```
 
 ### Generating a Key Pair
@@ -14,14 +14,14 @@ The following code shows how to initialize the API and generate a new public-pri
 await notary.initializeAPI();
 
 // generate a new public-private key pair
-const certificateDocument = await notary.generateKeyPair();
+const certificateDocument = await notary.generateKey();
 
 // print the notary certificate document to the console as a Bali document
 console.log('certificate document: ' + certificateDocument);
   certificate document: [
       $protocol: v1
       $timestamp: <2019-02-26T20:08:01.291>
-      $component: [
+      $document: [
           $protocol: v1
           $timestamp: <2019-02-26T20:08:01.288>
           $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
@@ -40,7 +40,7 @@ console.log('certificate document: ' + certificateDocument);
   ]
 
 // extract the notary certificate
-const notaryCertificate = certificateDocument.getValue('$component');
+const notaryCertificate = certificateDocument.getValue('$document');
 
 // print the notary certificate to the console as a Bali document
 console.log('notary certificate: ' + notaryCertificate);
@@ -78,7 +78,7 @@ console.log('transaction document: ' + transactionDocument);
   transaction document: [
       $protocol: v1
       $timestamp: <2019-02-26T20:08:01.357>
-      $component: [
+      $document: [
           $transactionId: #GSMXFXH8P1G8V3NB999882MGM87R7WNQ
           $timestamp: <2019-02-26T20:08:01.346>
           $consumer: "Derk Norton"
@@ -146,7 +146,7 @@ The following code shows how to encrypt a component using the public notary cert
 ```
 // encrypt a message using the public key in the notary certificate
 var message = bali.text('This is a top secret message! Shhh...');
-const aem = await notary.encryptMessage(message, notaryCertificate);
+const aem = await notary.encryptDocument(message, notaryCertificate);
 
 // print the authenticated encrypted message to the console as a Bali document
 console.log('aem: ' + aem);
@@ -170,7 +170,7 @@ console.log('aem: ' + aem);
 The following code shows how to decrypt an authenticated encrypted message using the private notary key associated with the public notary certificate that was used to encrypt it. Again, this code must be run within an asynchronous function.
 ```
 // decrypt the authenticated encrypted message using the private notary key
-message = await notary.decryptMessage(aem);
+message = await notary.decryptDocument(aem);
 
 // print the decrypted message to the console as a Bali document
 console.log('message: ' + message);
