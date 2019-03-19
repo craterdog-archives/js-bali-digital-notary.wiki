@@ -13,7 +13,7 @@ The following code shows how to initialize the API and generate a new public-pri
 // initialize the notary API
 await notary.initializeAPI();
 
-// generate a new public-private key pair
+// generate a new notary key
 const certificateDocument = await notary.generateKey();
 
 // print the notary certificate document to the console as a Bali document
