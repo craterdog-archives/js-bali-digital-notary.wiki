@@ -1,3 +1,6 @@
+### [Version 1.6.5](https://www.npmjs.com/package/bali-digital-notary/v/1.6.5)
+ * Moved the `$previous` and `$permissions` document attributes into the parameters for the document. This way they are available to the end client after the notary seal has been validated and removed.
+
 ### [Version 1.6.4](https://www.npmjs.com/package/bali-digital-notary/v/1.6.4)
  * Added an optional `permissions` parameter to `notary.notarizeDocument()`. This parameter specifies a citation to a document that contains the permissions for accessing the new document. If no permissions are specified, the new document is available to anyone.
 
