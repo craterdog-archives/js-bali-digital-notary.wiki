@@ -1,3 +1,6 @@
+### [Version 1.6.6](https://www.npmjs.com/package/bali-digital-notary/v/1.6.6)
+ * Removed the need to call the `notary.initializeAPI()` function explicitly. It is now called automatically as needed.
+
 ### [Version 1.6.5](https://www.npmjs.com/package/bali-digital-notary/v/1.6.5)
  * Moved the `$previous` and `$permissions` document attributes into the parameters for the document. This way they are available to the end client after the notary seal has been validated and removed.
 
