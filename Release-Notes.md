@@ -1,3 +1,9 @@
+### [Version 1.6.4](https://www.npmjs.com/package/bali-digital-notary/v/1.6.4)
+ * Added an optional `permissions` parameter to `notary.notarizeDocument()`. This parameter specifies a citation to a document that contains the permissions for accessing the new document. If no permissions are specified, the new document is available to anyone.
+
+### [Version 1.6.3](https://www.npmjs.com/package/bali-digital-notary/v/1.6.3)
+ * Changed the `.ndoc` suffix for documents to `.bali` since there is no difference in format at this point.
+
 ### [Version 1.6.2](https://www.npmjs.com/package/bali-digital-notary/v/1.6.2)
  * Renamed `notary.publicAPI()` back to `notary.api()` since it represents the full API not just the public API.
 
