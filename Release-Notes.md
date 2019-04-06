@@ -1,3 +1,6 @@
+### [Version 1.6.7](https://www.npmjs.com/package/bali-digital-notary/v/1.6.7)
+ * Added unit test to validate a certificate after key regeneration.
+
 ### [Version 1.6.6](https://www.npmjs.com/package/bali-digital-notary/v/1.6.6)
  * Removed the need to call the `notary.initializeAPI()` function explicitly. It is now called automatically as needed.
 
