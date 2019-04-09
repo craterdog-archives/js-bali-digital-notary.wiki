@@ -16,43 +16,52 @@ const certificateDocument = await notary.generateKey();
 // print the notary certificate document to the console as a Bali document
 console.log('certificate document: ' + certificateDocument);
   certificate document: [
-      $protocol: v1
-      $timestamp: <2019-02-26T20:08:01.291>
       $component: [
           $protocol: v1
-          $timestamp: <2019-02-26T20:08:01.288>
-          $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
+          $timestamp: <2019-04-09T02:58:27.484>
+          $account: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
           $publicKey: '
-              0JJ9103APWMBRR34Q9YBT50JK8B9X50B33HFA73J259SL51X9YRCZM6CX8Y6
-              14SATAA96D718LST0MFJAX8APJM8FNLB85HHBZ0STWS7
+              0LGVK1VZVDJ6XT20D6QYXHPVKP707NX6MTZBWBWKTLSW69WSFVKTPFT8S5ZH
+              F5JVPT1Q50FKJPL9SK8M8QS8084ALQJBFP0QF0LK2G8R
           '
       ](
-          $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
+          $type: /bali/types/Certificate/v1
+          $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
           $version: v1
+          $permissions: /bali/permissions/Public/v1
+          $previous: none
       )
+      $protocol: v1
+      $timestamp: <2019-04-09T02:58:27.489>
+      $certificate: none
       $signature: '
-          612H4880K38RF3CLDQNFLBCRR6NGKNR6V273Y0P3ZD0SFALAY9GY932V27A0
-          480NB20T3SPAGQ7XAYTT3DY4X97R6AYRM5YBS8J877QSZRAZQX4SF0
+          6120480LFGL12PJMJLC8DKTJ1Z21JATGKJCH06R9FMZ9ZVF8D059XVWYD012
+          05Z1TLVTKFWAJ580YHBRG6JFTT8VHKZM0666DSGPR1GRVSVWAFK6
       '
-  ]
+  ](
+      $type: /bali/types/Document/v1
+  )
 
 // extract the notary certificate
-const notaryCertificate = certificateDocument.getValue('$document');
+const notaryCertificate = certificateDocument.getValue('$component');
 
 // print the notary certificate to the console as a Bali document
 console.log('notary certificate: ' + notaryCertificate);
   notary certificate: [
-        $protocol: v1
-        $timestamp: <2019-02-26T20:08:01.288>
-        $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
-        $publicKey: '
-            0JJ9103APWMBRR34Q9YBT50JK8B9X50B33HFA73J259SL51X9YRCZM6CX8Y6
-            14SATAA96D718LST0MFJAX8APJM8FNLB85HHBZ0STWS7
-        '
-    ](
-        $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
-        $version: v1
-    )
+      $protocol: v1
+      $timestamp: <2019-04-09T02:58:27.484>
+      $account: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
+      $publicKey: '
+          0LGVK1VZVDJ6XT20D6QYXHPVKP707NX6MTZBWBWKTLSW69WSFVKTPFT8S5ZH
+          F5JVPT1Q50FKJPL9SK8M8QS8084ALQJBFP0QF0LK2G8R
+      '
+  ](
+      $type: /bali/types/Certificate/v1
+      $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
+      $version: v1
+      $permissions: /bali/permissions/Public/v1
+      $previous: none
+  )
 ```
 
 ### Notarizing a Document
@@ -60,46 +69,57 @@ The following code shows how to create and notarize a transaction document. Noti
 ```
 // create a transaction
 const transaction = bali.catalog({
-    $transactionId: bali.tag(),  // generate a new unique tag
     $timestamp: bali.moment(),  // now
     $consumer: bali.text('Derk Norton'),
     $merchant: bali.reference('https://www.starbucks.com/'),
     $amount: 4.95
-});
+}, bali.parameters({
+    $type: bali.parse('/starbucks/types/Transaction/v2.3'),
+    $tag: bali.tag(),
+    $version: bali.version(),
+    $permissions: bali.parse('/bali/permissions/Public/v1'),
+    $previous: bali.NONE
+}));
 
 // notarize the transaction with the private notary key
-const transactionDocument = await notary.notarizeDocument(transaction);
+const transactionDocument = await notary.signComponent(transaction);
 
 // print the notarized transaction document to the console as a Bali document
 console.log('transaction document: ' + transactionDocument);
   transaction document: [
-      $protocol: v1
-      $timestamp: <2019-02-26T20:08:01.357>
       $component: [
-          $transactionId: #GSMXFXH8P1G8V3NB999882MGM87R7WNQ
-          $timestamp: <2019-02-26T20:08:01.346>
+          $timestamp: <2019-04-09T02:58:27.509>
           $consumer: "Derk Norton"
           $merchant: <https://www.starbucks.com/>
           $amount: 4.95
       ](
-          $tag: #1W6MM5AXMLG0LND1X73A1T458X3AD1GB
+          $type: /starbucks/types/Transaction/v2.3
+          $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
           $version: v1
+          $permissions: /bali/permissions/Public/v1
+          $previous: none
       )
-      $citation: [
+      $protocol: v1
+      $timestamp: <2019-04-09T02:58:27.512>
+      $certificate: [
           $protocol: v1
-          $timestamp: <2019-02-26T20:08:01.304>
-          $tag: #80VM8RQKFZ07LF9Y3G334LMD4PW6JZ3P
+          $timestamp: <2019-04-09T02:58:27.501>
+          $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
           $version: v1
           $digest: '
-              BS6STNVH69N759XF328YM98TQAXGZDRCP5KZFYNBW1CJS2R1ADM4F3V83183
-              J4TWDH8VC7CD4H9YW5NBTN37M503HDMKP750L02Z460
+              A1VLWA97AZVPRCBLKT5SR00AMG4JY948RCYCLGZPVCCM0400HMAH48CJ2R7Q
+              WAXV1N0TTGLQ1878DW05MYP18MQDSZ46VZWA0GDY828
           '
-      ]
+      ](
+          $type: /bali/types/Citation/v1
+      )
       $signature: '
-          61204803X8XBKZA0H9NKDX6HY8FGT29JM76CPWCFV03VA5WHGMHR45KJ7W12
-          0QRA6V5DP8L4ZGHLP5VWTX7KKSKRCFKHF87QPH0ZBHJ531N7XGGC
+          6120481SR3CJB39YNKD7VYWFJ42JCRXAQDCDY8GQAF1XWTJW6626D2S5Y412
+          03PTBJQWNDBXJ78B06FX24A3SYCVNWQ6NHF01TXV3Y9P7Z5HV7T2
       '
-  ]
+  ](
+      $type: /bali/types/Document/v1
+  )
 ```
 
 ### Verifying a Notarized Document
@@ -120,14 +140,16 @@ const transactionCitation = await notary.citeDocument(transactionDocument);
 console.log('transaction citation: ' + transactionCitation);
   transaction citation: [
       $protocol: v1
-      $timestamp: <2019-02-26T20:08:01.387>
-      $tag: #1W6MM5AXMLG0LND1X73A1T458X3AD1GB
+      $timestamp: <2019-04-09T02:58:27.522>
+      $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
       $version: v1
       $digest: '
-          2CXJ3KC3Q8GW4K4CTN775T64J4KNZ97SY7DBFWCFMP0YHRZ313PRVRMFPT0Q
-          T5RBDGLYXB3RCX7K6H40G374NFYZRKFC22JS2ZHK3R8
+          1KWBJYPKBBVLPJQNVD1ZKHY35AA1JV560QXDBD1L4CS8R3SH02SVZBL9TFCW
+          6AY2DZ4KZ0FVDK17QJXPVWX4CDZK958D5MVK78PT9M0
       '
-  ]
+  ](
+      $type: /bali/types/Citation/v1
+  )
 ```
 
 ### Verifying a Document Citation
@@ -141,35 +163,35 @@ await notary.citationMatches(transactionCitation, transactionDocument);
 ### Encrypting a Document
 The following code shows how to encrypt a document using the public notary certificate of the account that will be able to decrypt it. Again, this code must be run within an asynchronous function.
 ```
-// encrypt a document using the public key in the notary certificate
-var document = bali.text('This is a top secret document! Shhh...');
-const aem = await notary.encryptDocument(document, notaryCertificate);
+// encrypt a message using the public key in the notary certificate
+var message = bali.text('This is a top secret message! Shhh...');
+const aem = await notary.encryptComponent(message, notaryCertificate);
 
 // print the authenticated encrypted message (AEM) to the console as a Bali document
 console.log('aem: ' + aem);
   aem: [
       $protocol: v1
-      $timestamp: <2019-02-26T20:30:13.751>
+      $timestamp: <2019-04-09T02:58:27.525>
       $seed: '
-          0HP12TQNZ45NPDN64QCQZ4CQVPZ9MTNP2G8C7F02R27JDTDTSTXV3TV3X7KJ
-          60F3XMPDDQSA7X835C26YZW0NG4BBSA0ZWND6V9HKYBT
+          0LMAMF296RKZN6LNJ2N75PZ45FCGHA109L64MSS3PYMHA9BAC4YK79J253CQ
+          PRKJ9B45VQVSD7JF9DBWZQMX2AP7PYLWXNHH4NQH2DA5
       '
-      $iv: 'JBR39S3YNCTJBBKGM75H'
-      $auth: '3WSR2V2D2Z27S8803FRMTW9T3R'
+      $iv: 'PJ27FHFN0GB7GRABVVQH'
+      $auth: '6Q5PGJ3FSDJ9GNRD7BD40AW8B4'
       $ciphertext: '
-          D9GVJWZLRLP0ZCFTAGQXK8ZYLZACV815BC5LBXANV9AG8WQNP7MVHVPT3YR7
-          1H0
+          KXJKL4PKS4CYBPNT25D7VT6RNBFL59TFBRQTDQTPM7RHY6GZY8MYLGW4FDN7
+          WA8
       '
-  ]
+  ]($type: /bali/types/AEM/v1)
 ```
 
 ### Decrypting an Encrypted Document
 The following code shows how to decrypt an [authenticated encrypted message](https://en.wikipedia.org/wiki/Authenticated_encryption) (AEM) using the private notary key associated with the public notary certificate that was used to encrypt it. Again, this code must be run within an asynchronous function.
 ```
-// decrypt the authenticated encrypted document using the private notary key
-document = await notary.decryptDocument(aem);
+// decrypt the authenticated encrypted message using the private notary key
+message = await notary.decryptComponent(aem);
 
-// print the decrypted document to the console as a Bali document
-console.log('document: ' + document);
-  document: "This is a top secret document! Shhh..."
+// print the decrypted message to the console as a Bali document
+console.log('message: ' + message);
+  message: "This is a top secret message! Shhh..."
 ```
