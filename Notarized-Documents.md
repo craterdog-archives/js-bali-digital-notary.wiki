@@ -2,39 +2,39 @@
 The easiest way to understand notarized documents is to look an example:
 ```
 [
-      $component: [
-          $timestamp: <2019-04-09T02:58:27.509>
-          $consumer: "Derk Norton"
-          $merchant: <https://www.starbucks.com/>
-          $amount: 4.95
-      ](
-          $type: /starbucks/types/Transaction/v2.3
-          $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
-          $version: v1
-          $permissions: /bali/permissions/Public/v1
-          $previous: none
-      )
-      $protocol: v1
-      $timestamp: <2019-04-09T02:58:27.512>
-      $certificate: [
-          $protocol: v1
-          $timestamp: <2019-04-09T02:58:27.501>
-          $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
-          $version: v1
-          $digest: '
-              A1VLWA97AZVPRCBLKT5SR00AMG4JY948RCYCLGZPVCCM0400HMAH48CJ2R7Q
-              WAXV1N0TTGLQ1878DW05MYP18MQDSZ46VZWA0GDY828
-          '
-      ](
-          $type: /bali/types/Citation/v1
-      )
-      $signature: '
-          6120481SR3CJB39YNKD7VYWFJ42JCRXAQDCDY8GQAF1XWTJW6626D2S5Y412
-          03PTBJQWNDBXJ78B06FX24A3SYCVNWQ6NHF01TXV3Y9P7Z5HV7T2
-      '
-  ](
-      $type: /bali/types/Document/v1
-  )
+    $component: [
+        $timestamp: <2019-04-09T02:58:27.509>
+        $consumer: "Derk Norton"
+        $merchant: <https://www.starbucks.com/>
+        $amount: 4.95
+    ](
+        $type: /starbucks/types/Transaction/v2.3
+        $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
+        $version: v1
+        $permissions: /bali/permissions/Public/v1
+        $previous: none
+    )
+    $protocol: v1
+    $timestamp: <2019-04-09T02:58:27.512>
+    $certificate: [
+        $protocol: v1
+        $timestamp: <2019-04-09T02:58:27.501>
+        $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
+        $version: v1
+        $digest: '
+            A1VLWA97AZVPRCBLKT5SR00AMG4JY948RCYCLGZPVCCM0400HMAH48CJ2R7Q
+            WAXV1N0TTGLQ1878DW05MYP18MQDSZ46VZWA0GDY828
+        '
+    ](
+        $type: /bali/types/Citation/v1
+    )
+    $signature: '
+        6120481SR3CJB39YNKD7VYWFJ42JCRXAQDCDY8GQAF1XWTJW6626D2S5Y412
+        03PTBJQWNDBXJ78B06FX24A3SYCVNWQ6NHF01TXV3Y9P7Z5HV7T2
+    '
+](
+    $type: /bali/types/Document/v1
+)
 ```
 
 Notice that the notarized document has the following primary attributes:
