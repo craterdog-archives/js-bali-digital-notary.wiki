@@ -10,9 +10,6 @@ const notary = require('bali-digital-notary').api(account);
 ### Generating a Notary Key
 The following code shows how to initialize the API and generate a new notary key. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
 ```
-// initialize the notary API
-await notary.initializeAPI();
-
 // generate a new notary key
 const certificateDocument = await notary.generateKey();
 
@@ -21,7 +18,7 @@ console.log('certificate document: ' + certificateDocument);
   certificate document: [
       $protocol: v1
       $timestamp: <2019-02-26T20:08:01.291>
-      $document: [
+      $component: [
           $protocol: v1
           $timestamp: <2019-02-26T20:08:01.288>
           $account: #7R5ZRFQPFXFWWBMSSLS317ZBF9M7SH6F
@@ -78,7 +75,7 @@ console.log('transaction document: ' + transactionDocument);
   transaction document: [
       $protocol: v1
       $timestamp: <2019-02-26T20:08:01.357>
-      $document: [
+      $component: [
           $transactionId: #GSMXFXH8P1G8V3NB999882MGM87R7WNQ
           $timestamp: <2019-02-26T20:08:01.346>
           $consumer: "Derk Norton"
