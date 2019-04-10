@@ -1,3 +1,6 @@
+### [Version 1.7.1](https://www.npmjs.com/package/bali-digital-notary/v/1.7.1)
+ * Renamed `account` parameters to `accountId` to avoid confusion with the account information.
+
 ### [Version 1.7.0](https://www.npmjs.com/package/bali-digital-notary/v/1.7.0)
  * Centralized the parameter checking functionality into the `notary.DigitalNotary` module and removed the debug flag from the HSM and SSM modules.
  * Renamed some of the API functions that deal with components so that the names reflect this.
