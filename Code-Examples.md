@@ -3,8 +3,8 @@ The following code shows a typical set of imports for using the _Bali Digital No
 ```
 // import required modules
 const bali = require('bali-component-framework');
-const account = getAccount() || bali.tag();  // new account
-const notary = require('bali-digital-notary').api(account);
+const accountId = getAccountId() || bali.tag();  // new accountId
+const notary = require('bali-digital-notary').api(accountId);
 ```
 
 ### Generating a Notary Key
@@ -19,7 +19,7 @@ console.log('certificate document: ' + certificateDocument);
       $component: [
           $protocol: v1
           $timestamp: <2019-04-09T02:58:27.484>
-          $account: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
+          $accountId: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
           $publicKey: '
               0LGVK1VZVDJ6XT20D6QYXHPVKP707NX6MTZBWBWKTLSW69WSFVKTPFT8S5ZH
               F5JVPT1Q50FKJPL9SK8M8QS8084ALQJBFP0QF0LK2G8R
@@ -50,7 +50,7 @@ console.log('notary certificate: ' + notaryCertificate);
   notary certificate: [
       $protocol: v1
       $timestamp: <2019-04-09T02:58:27.484>
-      $account: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
+      $accountId: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
       $publicKey: '
           0LGVK1VZVDJ6XT20D6QYXHPVKP707NX6MTZBWBWKTLSW69WSFVKTPFT8S5ZH
           F5JVPT1Q50FKJPL9SK8M8QS8084ALQJBFP0QF0LK2G8R
