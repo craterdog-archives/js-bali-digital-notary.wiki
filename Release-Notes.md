@@ -1,3 +1,9 @@
+### [Version 1.8.1](https://www.npmjs.com/package/bali-digital-notary/v/1.8.1)
+ * Replaced symbols with global names for attributes that require a global namespace.
+
+### [Version 1.8.0](https://www.npmjs.com/package/bali-digital-notary/v/1.8.0)
+ * Changed the `certificate` parameter type from a bare catalog to a notarized document since a certificate is not consistent without its signature.
+
 ### [Version 1.7.1](https://www.npmjs.com/package/bali-digital-notary/v/1.7.1)
  * Renamed `account` parameters to `accountId` to avoid confusion with the account information.
 
