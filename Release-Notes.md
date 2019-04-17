@@ -1,3 +1,7 @@
+### [Version 1.8.2](https://www.npmjs.com/package/bali-digital-notary/v/1.8.2)
+ * Refactored the `SSM` and `HSM` modules to only depend on primitive types so that it will be easier to implement the real hardware security module.
+ * Fine tuned the protocol selection to use the specified security module if it's version matches the version required.
+
 ### [Version 1.8.1](https://www.npmjs.com/package/bali-digital-notary/v/1.8.1)
  * Replaced symbols with global names for attributes that require a global namespace.
 
