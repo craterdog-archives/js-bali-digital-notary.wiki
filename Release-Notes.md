@@ -1,3 +1,6 @@
+### [Version 1.8.3](https://www.npmjs.com/package/bali-digital-notary/v/1.8.3)
+ * Changed the signature for the `notary.documentIsValid()` function to take the unwrapped certificate instead of the notarized document version of the certificate.
+
 ### [Version 1.8.2](https://www.npmjs.com/package/bali-digital-notary/v/1.8.2)
  * Refactored the `SSM` and `HSM` modules to only depend on primitive types so that it will be easier to implement the real hardware security module.
  * Fine tuned the protocol selection to use the specified security module if it's version matches the version required.
