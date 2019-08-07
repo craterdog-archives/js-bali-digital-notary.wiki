@@ -1,15 +1,19 @@
+### [Version 1.8.6](https://www.npmjs.com/package/bali-digital-notary/v/1.8.6)
+ * Fixed an attribute name in the rotateKeys exception structure.
+ * Crystalized the relationship between a `DigitalNotary` and its security module.
+
 ### [Version 1.8.5](https://www.npmjs.com/package/bali-digital-notary/v/1.8.5)
- * Moved some 'await' calls into try-catch blocks.
+ * Moved some `await` calls into `try-catch` blocks.
 
 ### [Version 1.8.4](https://www.npmjs.com/package/bali-digital-notary/v/1.8.4)
  * Removed encryption capabilities since they are really not used.
- * Changed the signing algorithm to Ed25519 for better performance and simplicity on the remote HSM device.
+ * Changed the signing algorithm to `Ed25519` for better performance and simplicity on the remote HSM device.
  * Refactored the security module interface slightly to agree with the current hardware prototype.
  * Fixed a small bug in the api() parameter validation.
  * Added dependency on the bluetooth low energy (BLE) central library.
- * Had to switch to abandonware/noble to get round-trip to HSM working.
+ * Had to switch to `abandonware/noble` to get round-trip to HSM working.
  * Added the ability to process requests that are longer than the maximum MTU of 512.
- * Fixed bug in HSM.generateKey() where the previous secret key was not getting passed during regeneration.
+ * Fixed bug in `HSM.generateKey()` where the previous secret key was not getting passed during regeneration.
  * Split the generateKeys() function into separate functions for generating and rotating keys.
 
 ### [Version 1.8.3](https://www.npmjs.com/package/bali-digital-notary/v/1.8.3)
