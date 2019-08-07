@@ -1,3 +1,6 @@
+### [Version 1.8.5](https://www.npmjs.com/package/bali-digital-notary/v/1.8.5)
+ * Moved some 'await' calls into try-catch blocks.
+
 ### [Version 1.8.4](https://www.npmjs.com/package/bali-digital-notary/v/1.8.4)
  * Removed encryption capabilities since they are really not used.
  * Changed the signing algorithm to Ed25519 for better performance and simplicity on the remote HSM device.
