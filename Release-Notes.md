@@ -1,3 +1,6 @@
+### [Version 1.8.8](https://www.npmjs.com/package/bali-digital-notary/v/1.8.8)
+ * Removed the `HSM` dependency from the `index.js` file so that the packaging works with pure javascript.
+
 ### [Version 1.8.7](https://www.npmjs.com/package/bali-digital-notary/v/1.8.7)
  * Replaced the ed25519 library with a pure javascript version so that it will run in the cloud.
 
