@@ -1,3 +1,6 @@
+### [Version 1.8.7](https://www.npmjs.com/package/bali-digital-notary/v/1.8.7)
+ * Replaced the ed25519 library with a pure javascript version so that it will run in the cloud.
+
 ### [Version 1.8.6](https://www.npmjs.com/package/bali-digital-notary/v/1.8.6)
  * Fixed an attribute name in the rotateKeys exception structure.
  * Crystalized the relationship between a `DigitalNotary` and its security module.
