@@ -1,3 +1,6 @@
+### [Version 1.8.9](https://www.npmjs.com/package/bali-digital-notary/v/1.8.9)
+ * Updated the dependencies to support version `1.12.0` of the `bali-component-framework`.
+
 ### [Version 1.8.8](https://www.npmjs.com/package/bali-digital-notary/v/1.8.8)
  * Removed the `HSM` dependency from the `index.js` file so that the packaging works with pure javascript.
 
