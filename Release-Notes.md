@@ -1,3 +1,6 @@
+### [Version 1.8.10](https://www.npmjs.com/package/bali-digital-notary/v/1.8.10)
+ * Added calls to `bali.exception()` in each `v1/SSM` and `v1/HSM` function that catches exceptions.
+
 ### [Version 1.8.9](https://www.npmjs.com/package/bali-digital-notary/v/1.8.9)
  * Updated the dependencies to support version `1.12.0` of the `bali-component-framework`.
 
