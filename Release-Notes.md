@@ -1,3 +1,6 @@
+### [Version 1.8.13](https://www.npmjs.com/package/bali-digital-notary/v/1.8.13)
+ * Moved the `v1/HSM` module to a new `bali-hsm-proxy` package.
+
 ### [Version 1.8.12](https://www.npmjs.com/package/bali-digital-notary/v/1.8.12)
  * Updated the version of the dependency on the `bali-component-framework` to `1.12.3`.
 
