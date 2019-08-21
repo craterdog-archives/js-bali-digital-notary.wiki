@@ -1,3 +1,6 @@
+### [Version 1.10.0](https://www.npmjs.com/package/bali-digital-notary/v/1.10.0)
+ * Changed `accountId` to `accountTag` since it does not contain a version number.
+
 ### [Version 1.9.0](https://www.npmjs.com/package/bali-digital-notary/v/1.9.0)
  * Moved the `v1/HSM` module to a new `bali-hsm-proxy` package.
 
