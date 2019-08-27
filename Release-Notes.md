@@ -1,3 +1,14 @@
+### [Version 1.11.0](https://www.npmjs.com/package/bali-digital-notary/v/1.11.0)
+ * Updated the version of the dependency on the `bali-component-framework` to `1.13.1`.
+ * Changed the `notary.documentIsValid()` function to `notary.documentValid()` to be consistent with security module API.
+ * Split the `notary.generateKey()` function into two parts:
+   * `notary.generateKey()` => unnotarizedCertificate
+   * `notary.activateKey(notarizedCertificate)` => certificateCitation
+ * Added a `bali.automaton` to enforce the state transitions including:
+   * `$keyless` => `$pending` on `bali.generateKey()`
+   * `$pending` => `$enabled` on `bali.activateKey()`
+   * `$enabled` => `$keyless` on `bali.forgetKey()`
+
 ### [Version 1.10.0](https://www.npmjs.com/package/bali-digital-notary/v/1.10.0)
  * Changed `accountId` to `accountTag` since it does not contain a version number.
 
