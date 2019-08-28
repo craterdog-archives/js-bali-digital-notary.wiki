@@ -1,3 +1,7 @@
+### [Version 1.12.0](https://www.npmjs.com/package/bali-digital-notary/v/1.12.0)
+ * Updated the version of the dependency on the `bali-component-framework` to `1.14.0`.
+ * Changed the signature of the `notary.signComponent()` function to `notary.notarizeDocument()` to make it higher level.
+
 ### [Version 1.11.0](https://www.npmjs.com/package/bali-digital-notary/v/1.11.0)
  * Updated the version of the dependency on the `bali-component-framework` to `1.13.1`.
  * Changed the `notary.documentIsValid()` function to `notary.documentValid()` to be consistent with security module API.
