@@ -1,28 +1,75 @@
-![Overview](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryOverview.png)
+![Logo](docs/images/CraterDogLogo.png)
 
-### The Bali Digital Notary™
+### Welcome
+You have arrived at version 2 of the _Bali Digital Notary™_ project.  The _Bali Digital Notary™_
+project provides an API that facilitates the digital notarization of components created using the
+[_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki).
+![Pyramid](docs/images/BaliPyramid.png)
 
-_**WARNING:**_
-_This project is still in its early stages and the classes and interfaces to the classes are likely to change._
+Notarized documents are at the heart of the
+[_Bali Nebula™_](https://github.com/craterdog-bali/js-bali-nebula-api), a secure,
+cloud-based operating system that is currently under development.  Version 2 is the first stable
+version of the digital notary and is ready for general use. There are likely some bugs remaining
+in the code so watch for _minor releases_ which fix bugs and add functionality, and for
+_emergency bug patches_. Minor releases (e.g. v2.x) and emergency bug patches (e.g. v2.x.y) should
+**never break** the public interface for the digital notary library.
 
-The _Bali Digital Notary™_ project provides an API that facilitates the digital notarization of components created using the [_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki). Notarized documents are at the heart of the [_Bali Nebula™_](https://github.com/craterdog-bali/bali-project-documentation/wiki), a secure, cloud-based operating system that is currently under development.
-
-### Highlighted Components
-The following highlights the various components that are provided by this project:
- * [Notary API](Notary-API) - The _notary API_ is a singleton object that provides an API that allows a client application to digitally notarize and verify components that were created using the [_bali-component-framework_](https://github.com/craterdog-bali/js-bali-component-framework/wiki) module.
- * [Notarized Documents](Notarized-Documents) - A _notarized document_ is a catalog component that contain attributes that can be used to authenticate the contents of the document and confirm that the contents have not been modified since the document was notarized.
- * [Document Citations](Document-Citations) - Similarly, a _document citation_ is a catalog component that contains attributes that can be used to retrieve a specific version of a notarized document and verify that the document has not been modified since the citation for it was created.
-
-Both of these component types work together to ensure that the information stored in the documents is consistent, well integrated, and can be trusted.
-
-### Getting Started
-To install the NodeJS package for this project, execute the following command:
+### An Example Notarized Document
+To whet your appetite, here is a short example of a notarized document that demonstrates how a
+unforgeable notary seal can be added to a document created using the Bali Component Framework™.
 ```
-npm install bali-digital-notary
-```
-Then add the following line to your NodeJS modules:
-```
-const notary = require('bali-digital-notary');
+[
+    $component: [
+        $protocol: v2
+        $timestamp: <2019-11-09T20:32:02.364>
+        $account: #R3PD4QMFGGD42JZ4QB37KVLF49STW10K
+        $publicKey: '6NNKTGF41YLKHZLDJ3FJZG5P35NRKSSGMJ1K9J8S8S620PS3S7F0'
+    ](
+        $type: /bali/notary/Certificate/v1
+        $tag: #MD72ZDHQRHVHWQ57S297QW5YDBZJKH1P
+        $version: v2
+        $permissions: /bali/permissions/public/v1
+        $previous: [
+            $protocol: v2
+            $timestamp: <2019-11-09T20:32:02.239>
+            $tag: #MD72ZDHQRHVHWQ57S297QW5YDBZJKH1P
+            $version: v1
+            $digest: '
+                CWQTCT08KSHZXW8RGM7X1ZL9TNTW39N69XY3GCCM8RPBYTF1L0RFCHR8T8RV
+                JWRKK4ADRALP5X27KXFZC6SFPTTGTPK2JW268ZZA22R
+            '
+        ]($type: /bali/notary/Citation/v1)
+    )
+    $protocol: v2
+    $timestamp: <2019-11-09T20:32:02.364>
+    $certificate: [
+        $protocol: v2
+        $timestamp: <2019-11-09T20:32:02.239>
+        $tag: #MD72ZDHQRHVHWQ57S297QW5YDBZJKH1P
+        $version: v1
+        $digest: '
+            CWQTCT08KSHZXW8RGM7X1ZL9TNTW39N69XY3GCCM8RPBYTF1L0RFCHR8T8RV
+            JWRKK4ADRALP5X27KXFZC6SFPTTGTPK2JW268ZZA22R
+        '
+    ]($type: /bali/notary/Citation/v1)
+    $signature: '
+        W5F07JALRW9DTJK4AGHMXTS86FJVK8ZGFJF4G6LBQGR17QVM6ZDRCNSXLAY2
+        VVVRJR3RPWHYJA0TJV6BWNLY12YP34X6D69RGJFJP10
+    '
+]($type: /bali/notary/Document/v1)
 ```
 
-Check out the example code [here](Code-Examples).
+The document itself is a notary certificate containing the public key that can be used to validate
+any document that was notarized using the associated private notary key.  Towards the end of the
+notarized document is a citation to the notary certificate that may be used to validate this
+particular document.  There is also the digital signature that was generated by notary key when
+digitally signing this document.  The certificate citation and digital signture make up the key
+parts of the _notary seal_ that certifies the validity of the document.
+
+### In Summary
+The Bali Digital Notary™ library allows anyone or any system to become their own digital notary.
+It allows them to notarize any document in a way that is unforgeable, tamper-proof, and
+non-reputable.
+
+To dive in deeper on the parts of the library that interest you most, click on links listed in
+the side bar in the upper right corner [↗️](Home) of this page.
