@@ -1,5 +1,11 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.2.0](https://www.npmjs.com/package/bali-digital-notary/v/2.2.0)
+ * Updated dependency on `bali-component-framework` to `v2.2.2`.
+
+### [Version 2.1.0](https://www.npmjs.com/package/bali-digital-notary/v/2.1.0)
+ * Updated dependency on `bali-component-framework` to `v2.1.1`.
+
 ### [Version 2.0.0](https://www.npmjs.com/package/bali-digital-notary/v/2.0.0)
  * This is the first release of `v2` of the digital notary library. The library is ready for
 general use.
