@@ -140,7 +140,7 @@ console.log(transaction.toString());
 ]($type: /bali/notary/Document/v1)
 ```
 
-### Verifying a Notarized Document
+### Validating a Notarized Document
 The following code shows how to verify the authenticity of a notarized document. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized transaction is authentic using the public key
@@ -169,7 +169,7 @@ console.log(citation.toString());
 ]($type: /bali/notary/Citation/v1)
 ```
 
-### Verifying a Document Citation
+### Validating a Document Citation
 The following code shows how to verify that the document cited by a citation has not changed since it was cited. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized document matches the document citation
