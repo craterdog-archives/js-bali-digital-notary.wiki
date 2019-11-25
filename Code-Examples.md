@@ -4,9 +4,13 @@
 The following code shows a typical set of imports for using the _Bali Digital Notary™_.
 ```
 // import required modules
-const bali = require('bali-component-framework');
-const accountId = getAccountId() || bali.tag();  // new accountId
-const notary = require('bali-digital-notary').api(accountId);
+const debug = 1;  // debug level: [0..3]
+const bali = require('bali-component-framework').api(debug);
+const account = bali.tag();  // new account
+const directory = 'test/config/';
+const api = require('bali-digital-notary');
+const securityModule = api.ssm(directory, debug);
+const notary = api.notary(securityModule, account, directory, debug);
 ```
 
 ### Generating a Notary Key
