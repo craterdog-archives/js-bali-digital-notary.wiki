@@ -3,9 +3,10 @@
 ### [Version 2.3.0](https://www.npmjs.com/package/bali-digital-notary/v/2.3.0)
  * Confusion between the terms _components_ and _documents_ forced the removal of the term
 "component" from the API.  This is a one-time violation of the ban on interface changes in a
-minor release, sorry.
+minor release, sorry for the inconvenience.
  * The `DigitalNotary.notarizeComponent(component)` function was renamed to
 `DigitalNotary.notarizedDocument(document)`.
+ * The `$component` attribute in a notarized document was changed to `$document`.
  * To clarify the meanings of each term:
    * _component_ - is a Javascript object created within the Bali Component Framework™.
    * _document_ - is the Javascript string that is generated when formatting a component
