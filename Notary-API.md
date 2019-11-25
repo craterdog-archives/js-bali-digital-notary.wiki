@@ -1,6 +1,6 @@
 ### Digital Notary Architecture
 The following diagram shows the architecture of the digital notary project.
-![Architecture](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryArchitecture.png)
+![Architecture](docs/images/DigitalNotaryArchitecture.png)
 
 The _Notary API_ provides a unified interface into a _Bali Digital Notary™_ that allows a client application to perform common digital notarization functions including the following:
  * Digitally sign a component using a private _notary key_ resulting in a _notarized document_ such that the authenticity of the notarized document can be verified by anyone at a later time.
@@ -28,7 +28,7 @@ v1: [
 
 ### Digital Notary Interface
 The following UML class diagram shows the details of each function provided by the notary API.
-![Interface](https://raw.githubusercontent.com/craterdog-bali/js-bali-digital-notary/master/docs/images/DigitalNotaryInterface.png)
+![Interface](docs/images/DigitalNotaryInterface.png)
 
 It also shows the attributes associated with some of the key component types that make up the API. Note, in reality, there are no corresponding JavaScript classes for these component types. Rather, each is implemented using a `bali.Catalog` class with the specified attributes.
 
