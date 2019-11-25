@@ -16,13 +16,11 @@ The implementation of these functions is provided by security modules:
 
 Over time, the security protocol used by the digital notary modules will likely evolve due to security issues being addressed in specific algorithms or as larger key sizes become necessary. The notary API supports the ability to add new versions of the protocol while still handling notary certificate based requests that depend on earlier versions of the protocol.  All private notary key based requests must use the latest version of the protocol to enforce maximum security compliance.
 
-The current version (v1) of the notary protocol uses the following algorithms:
+The current version (v2) of the notary protocol uses the following algorithms:
 ```
-v1: [
-    $curve: "prime256v1"  -- AKA "secp256r1"
+[
     $digest: "sha512"
-    $signature: "sha512"
-    $cipher: "aes-256-gcm"
+    $signature: "ed25519"
 ]
 ```
 
