@@ -16,10 +16,10 @@ The easiest way to understand notarized documents is to look an example:
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
-    $protocol: v1
+    $protocol: v2
     $timestamp: <2019-04-09T02:58:27.512>
     $certificate: [
-        $protocol: v1
+        $protocol: v2
         $timestamp: <2019-04-09T02:58:27.501>
         $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
         $version: v1
