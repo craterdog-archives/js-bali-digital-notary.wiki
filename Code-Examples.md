@@ -38,7 +38,7 @@ console.log(publicKey.toString());
 ### Creating the Associated Notary Certificate
 The following code shows how to notarize the new public key using the new notary key to create the notarized certificate. Notice that this code too must be run within an asynchronous function since it makes calls on the notary API.
 ```
-// notarize the public key as a certificate
+// notarize the public key to create the notary certificate
 const certificate = await notary.notarizeDocument(publicKey);
 
 // print the notarized certificate to the console as a document
