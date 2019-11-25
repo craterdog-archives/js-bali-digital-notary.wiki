@@ -4,17 +4,15 @@
 The easiest way to understand document citations is to look an example:
 ```
 [
-    $protocol: v1
-    $timestamp: <2019-04-09T02:58:27.501>
-    $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
-    $version: v1
+    $protocol: v2
+    $timestamp: <2019-11-25T17:42:51.564>
+    $tag: #XQPCQCGT672MSQ5JMNLQLFDT7FG057RZ
+    $version: v2
     $digest: '
-        A1VLWA97AZVPRCBLKT5SR00AMG4JY948RCYCLGZPVCCM0400HMAH48CJ2R7Q
-        WAXV1N0TTGLQ1878DW05MYP18MQDSZ46VZWA0GDY828
+        L3MFQH7N8A0XZZZA9CAP2PSQKF5B9931033TTF0A9DSB3291DZ664099BCKX
+        4K1Y2MZARN9DFDFNMTYPLXW5254QSFZYBAZP9S7TH78
     '
-](
-    $type: /bali/types/Citation/v1
-)
+]($type: /bali/notary/Citation/v1)
 ```
 
 Document citations are used to reference a notarized document in a way that ensures that the notarized document cannot be changed after the citation was created without the changes being detected. Each document citation has the following primary attributes:
