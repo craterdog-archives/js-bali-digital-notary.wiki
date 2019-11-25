@@ -20,33 +20,32 @@ unforgeable notary seal can be added to a document created using the Bali Compon
 ```
 [
     $document: [
-        $transaction: #VAWDRN6C4WPR2XLN9QKQYCW8HG6ATWJ7
-        $timestamp: <2019-11-25T17:42:51.494>
+        $timestamp: <2019-11-25T20:36:36.124>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
-        $type: /acme/types/Transaction/v2.3
-        $tag: #ZRV1LQZ14GGH4Q35P65LAAYY8WWRM1KB
+        $type: /starbucks/types/Transaction/v2.3
+        $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
         $version: v1
-        $permissions: /bali/permissions/public/v1
+        $permissions: /bali/permissions/Public/v1
         $previous: none
     )
     $protocol: v2
-    $timestamp: <2019-11-25T17:42:51.496>
+    $timestamp: <2019-11-25T20:36:36.127>
     $certificate: [
         $protocol: v2
-        $timestamp: <2019-11-25T17:42:51.424>
-        $tag: #XQPCQCGT672MSQ5JMNLQLFDT7FG057RZ
+        $timestamp: <2019-11-25T20:36:36.119>
+        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
         $version: v1
         $digest: '
-            51XAL82XRCF5NBG3N182P0C97HFSYWGQZ4JFJ6HNN8AFQFR9JZXG7PFLRG8W
-            3YAGVTV6PPH0KQADB62XN71126AZ0JXLJ4GZ510L4H8
+            MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
+            N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        YFCQ5MV0DSG6FMBXXV2GPF1F3FRV0T2Z4AWY93GZYFWZ901YRNPQAC7CNTA1
-        MD2HWMVNYTZ5B8Y49KWVSH8LHMYZT25N6HNCCR9RT28
+        Z5Y6Z2D608KT4R4MV39KTTH5VFKKLFLKMFJ0NQGRWB567HA0DSNTAA0LGP4C
+        PXRTBBDS379JBVRHBP00V2XFG3MQ71DS38F2KY0X42R
     '
 ]($type: /bali/notary/Document/v1)
 ```
