@@ -161,39 +161,3 @@ The following code shows how to verify that the document cited by a citation has
 await notary.citationMatches(transactionCitation, transactionDocument);
   true
 ```
-
-### Encrypting a Document
-The following code shows how to encrypt a document using the public notary certificate of the account that will be able to decrypt it. Again, this code must be run within an asynchronous function.
-```
-// encrypt a message using the public key in the notary certificate
-var message = bali.text('This is a top secret message! Shhh...');
-const aem = await notary.encryptComponent(message, notaryCertificate);
-
-// print the authenticated encrypted message (AEM) to the console as a Bali document
-console.log('aem: ' + aem);
-  aem: [
-      $protocol: v1
-      $timestamp: <2019-04-09T02:58:27.525>
-      $seed: '
-          0LMAMF296RKZN6LNJ2N75PZ45FCGHA109L64MSS3PYMHA9BAC4YK79J253CQ
-          PRKJ9B45VQVSD7JF9DBWZQMX2AP7PYLWXNHH4NQH2DA5
-      '
-      $iv: 'PJ27FHFN0GB7GRABVVQH'
-      $auth: '6Q5PGJ3FSDJ9GNRD7BD40AW8B4'
-      $ciphertext: '
-          KXJKL4PKS4CYBPNT25D7VT6RNBFL59TFBRQTDQTPM7RHY6GZY8MYLGW4FDN7
-          WA8
-      '
-  ]($type: /bali/types/AEM/v1)
-```
-
-### Decrypting an Encrypted Document
-The following code shows how to decrypt an [authenticated encrypted message](https://en.wikipedia.org/wiki/Authenticated_encryption) (AEM) using the private notary key associated with the public notary certificate that was used to encrypt it. Again, this code must be run within an asynchronous function.
-```
-// decrypt the authenticated encrypted message using the private notary key
-message = await notary.decryptComponent(aem);
-
-// print the decrypted message to the console as a Bali document
-console.log('message: ' + message);
-  message: "This is a top secret message! Shhh..."
-```
