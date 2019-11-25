@@ -60,7 +60,11 @@ console.log(certificate.toString());
         GLSMC3FGACDVA7590L3RQZ1LCMQPFZN2G980S0QP21H
     '
 ]($type: /bali/notary/Document/v1)
+```
 
+### Activating the Notary Key
+The following code shows how to activate a new notary key using its associated notarized certificate. Notice that this code too must be run within an asynchronous function since it makes calls on the notary API.
+```
 // activate the notary key using its certificate
 var citation = await notary.activateKey(certificate);
 
@@ -79,7 +83,7 @@ console.log(citation.toString());
 ```
 
 ### Notarizing a Document
-The following code shows how to create and notarize a transaction document. Notice that this code too must be run within an asynchronous function since it makes calls on the notary API.
+The following code shows how to create and notarize a transaction document. Again, this code too must be run within an asynchronous function since it makes calls on the notary API.
 ```
 // create a transaction
 var transaction = bali.catalog({
