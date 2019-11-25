@@ -5,38 +5,35 @@ The easiest way to understand notarized documents is to look an example:
 ```
 [
     $document: [
-        $timestamp: <2019-04-09T02:58:27.509>
+        $transaction: #VAWDRN6C4WPR2XLN9QKQYCW8HG6ATWJ7
+        $timestamp: <2019-11-25T17:42:51.494>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
-        $type: /starbucks/types/Transaction/v2.3
-        $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
+        $type: /acme/types/Transaction/v2.3
+        $tag: #ZRV1LQZ14GGH4Q35P65LAAYY8WWRM1KB
         $version: v1
-        $permissions: /bali/permissions/Public/v1
+        $permissions: /bali/permissions/public/v1
         $previous: none
     )
     $protocol: v2
-    $timestamp: <2019-04-09T02:58:27.512>
+    $timestamp: <2019-11-25T17:42:51.496>
     $certificate: [
         $protocol: v2
-        $timestamp: <2019-04-09T02:58:27.501>
-        $tag: #8S04J0PC7354M5LKBAYKZX42Z0TKMV35
+        $timestamp: <2019-11-25T17:42:51.424>
+        $tag: #XQPCQCGT672MSQ5JMNLQLFDT7FG057RZ
         $version: v1
         $digest: '
-            A1VLWA97AZVPRCBLKT5SR00AMG4JY948RCYCLGZPVCCM0400HMAH48CJ2R7Q
-            WAXV1N0TTGLQ1878DW05MYP18MQDSZ46VZWA0GDY828
+            51XAL82XRCF5NBG3N182P0C97HFSYWGQZ4JFJ6HNN8AFQFR9JZXG7PFLRG8W
+            3YAGVTV6PPH0KQADB62XN71126AZ0JXLJ4GZ510L4H8
         '
-    ](
-        $type: /bali/types/Citation/v1
-    )
+    ]($type: /bali/notary/Citation/v1)
     $signature: '
-        6120481SR3CJB39YNKD7VYWFJ42JCRXAQDCDY8GQAF1XWTJW6626D2S5Y412
-        03PTBJQWNDBXJ78B06FX24A3SYCVNWQ6NHF01TXV3Y9P7Z5HV7T2
+        YFCQ5MV0DSG6FMBXXV2GPF1F3FRV0T2Z4AWY93GZYFWZ901YRNPQAC7CNTA1
+        MD2HWMVNYTZ5B8Y49KWVSH8LHMYZT25N6HNCCR9RT28
     '
-](
-    $type: /bali/types/Document/v1
-)
+]($type: /bali/notary/Document/v1)
 ```
 
 Notice that the notarized document has the following primary attributes:
