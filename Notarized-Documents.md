@@ -4,7 +4,7 @@
 The easiest way to understand notarized documents is to look an example:
 ```
 [
-    $component: [
+    $document: [
         $timestamp: <2019-04-09T02:58:27.509>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
@@ -40,10 +40,10 @@ The easiest way to understand notarized documents is to look an example:
 ```
 
 Notice that the notarized document has the following primary attributes:
- * `$component` - This attribute is the Bali component that makes up the main content being digitally signed. It can even be another notarized document that is nested inside the main document implying that the original component was signed multiple times using different notary keys.
- * `$protocol` - This attribute captures the version of the notary protocol that was used to digitally sign the component.
- * `$timestamp` - This attribute records the date and time (in UTC) the component was digitally signed.
- * `$certificate` - This attribute is a document citation that references the public notary certificate which can be used to validate the authenticity of the digitally signed component.
- * `$signature` - This attribute is a digital signature of the component that was created using the private notary key of the party that digitally signed the component.
+ * `$document` - This attribute is the document that makes up the main content being digitally signed. It can even be another notarized document that is nested inside the main document implying that the original document was signed multiple times using different notary keys.
+ * `$protocol` - This attribute captures the version of the notary protocol that was used to digitally sign the document.
+ * `$timestamp` - This attribute records the date and time (in UTC) the document was digitally signed.
+ * `$certificate` - This attribute is a document citation that references the public notary certificate which can be used to validate the authenticity of the digitally signed document.
+ * `$signature` - This attribute is a digital signature of the document that was created using the private notary key of the party that digitally signed the document.
 
 The last two attributes make up the _notary seal_ which can be used to verify the authenticity of the notarized document at any time using the notary certificate referenced by the `$certificate` attribute. If the citation references a different notary certificate, or the contents of the notarized document have been modified since it was digitally signed, the `$signature` attribute will not match and the notarized document is not authentic.

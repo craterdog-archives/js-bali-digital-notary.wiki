@@ -2,7 +2,7 @@
 
 ### Welcome
 You have arrived at version 2 of the _Bali Digital Notary™_ project.  The _Bali Digital Notary™_
-project provides an API that facilitates the digital notarization of components created using the
+project provides an API that facilitates the digital notarization of documents created using the
 [_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki).
 ![Pyramid](docs/images/BaliPyramid.png)
 
@@ -19,7 +19,7 @@ To whet your appetite, here is a short example of a notarized document that demo
 unforgeable notary seal can be added to a document created using the Bali Component Framework™.
 ```
 [
-    $component: [
+    $document: [
         $protocol: v2
         $timestamp: <2019-11-09T20:32:02.364>
         $account: #R3PD4QMFGGD42JZ4QB37KVLF49STW10K

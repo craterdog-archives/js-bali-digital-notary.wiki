@@ -18,7 +18,7 @@ const certificateDocument = await notary.generateKey();
 // print the notary certificate document to the console as a Bali document
 console.log('certificate document: ' + certificateDocument);
   certificate document: [
-      $component: [
+      $document: [
           $protocol: v1
           $timestamp: <2019-04-09T02:58:27.484>
           $accountId: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
@@ -45,7 +45,7 @@ console.log('certificate document: ' + certificateDocument);
   )
 
 // extract the notary certificate
-const notaryCertificate = certificateDocument.getValue('$component');
+const notaryCertificate = certificateDocument.getValue('$document');
 
 // print the notary certificate to the console as a Bali document
 console.log('notary certificate: ' + notaryCertificate);
@@ -89,7 +89,7 @@ const transactionDocument = await notary.signComponent(transaction);
 // print the notarized transaction document to the console as a Bali document
 console.log('transaction document: ' + transactionDocument);
   transaction document: [
-      $component: [
+      $document: [
           $timestamp: <2019-04-09T02:58:27.509>
           $consumer: "Derk Norton"
           $merchant: <https://www.starbucks.com/>
