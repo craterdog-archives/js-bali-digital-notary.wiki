@@ -5,12 +5,12 @@ The easiest way to understand document citations is to look an example:
 ```
 [
     $protocol: v2
-    $timestamp: <2019-11-25T17:42:51.564>
-    $tag: #XQPCQCGT672MSQ5JMNLQLFDT7FG057RZ
-    $version: v2
+    $timestamp: <2019-11-25T20:36:36.200>
+    $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+    $version: v1
     $digest: '
-        L3MFQH7N8A0XZZZA9CAP2PSQKF5B9931033TTF0A9DSB3291DZ664099BCKX
-        4K1Y2MZARN9DFDFNMTYPLXW5254QSFZYBAZP9S7TH78
+        301RF01FS4K3HBYPAF0DSJ4SW1KN3KZSACRSYDFKA2RFHC55W8TT4436LH3V
+        GR23R6LZTPC2M7F08BYZ9JK1PHJKW0ZGYZFWYL81JBH
     '
 ]($type: /bali/notary/Citation/v1)
 ```
