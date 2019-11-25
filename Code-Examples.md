@@ -16,8 +16,8 @@ The following code shows how to initialize the API and generate a new notary key
 const certificateDocument = await notary.generateKey();
 
 // print the notary certificate document to the console as a Bali document
-console.log('certificateDocument: ' + certificateDocument);
-  certificateDocument: [
+console.log(certificateDocument.toString());
+  [
       $document: [
           $protocol: v1
           $timestamp: <2019-04-09T02:58:27.484>
@@ -48,8 +48,8 @@ console.log('certificateDocument: ' + certificateDocument);
 const notaryCertificate = certificateDocument.getValue('$document');
 
 // print the notary certificate to the console as a Bali document
-console.log('notaryCertificate: ' + notaryCertificate);
-  notaryCertificate: [
+console.log(notaryCertificate.toString());
+  [
       $protocol: v1
       $timestamp: <2019-04-09T02:58:27.484>
       $accountId: #H86MAYLP8KS2M1T1J8XTFMR681569KLK
@@ -87,7 +87,7 @@ const transaction = bali.catalog({
 const transactionDocument = await notary.signComponent(transaction);
 
 // print the notarized transaction document to the console as a Bali document
-console.log('transactionDocument: ' + transactionDocument);
+console.log(transactionDocument.toString());
   transactionDocument: [
       $document: [
           $timestamp: <2019-04-09T02:58:27.509>
@@ -139,8 +139,8 @@ The following code shows how to create a citation to a document. Again, this cod
 const transactionCitation = await notary.citeDocument(transactionDocument);
 
 // print the transaction citation to the console as a Bali document
-console.log('transactionCitation: ' + transactionCitation);
-  transactionCitation: [
+console.log(transactionCitation.toString());
+  [
       $protocol: v1
       $timestamp: <2019-04-09T02:58:27.522>
       $tag: #35D2JDFMXS34PA5MQASM5X09NK63JM9F
