@@ -30,16 +30,7 @@ unforgeable notary seal can be added to a document created using the Bali Compon
         $tag: #ZRV1LQZ14GGH4Q35P65LAAYY8WWRM1KB
         $version: v1
         $permissions: /bali/permissions/public/v1
-        $previous: [
-            $protocol: v1
-            $timestamp: <2019-02-24T22:41:18.843>
-            $tag: #ZRV1LQZ14GGH4Q35P65LAAYY8WWRM1KB
-            $version: v2.3
-            $digest: '
-                JB2NG73VTB957T9TZWT44KRZVQ467KWJ2MSJYT6YW2RQAYQMSR861XGM5ZCD
-                CPNJYR612SJT9RFKHA9YZ5DJMLYC7N3127AY4QDVJ38
-            '
-        ]($type: /bali/notary/Citation/v1)
+        $previous: none
     )
     $protocol: v2
     $timestamp: <2019-11-25T17:42:51.496>
