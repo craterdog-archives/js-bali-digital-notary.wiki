@@ -88,7 +88,7 @@ const transactionDocument = await notary.signComponent(transaction);
 
 // print the notarized transaction document to the console as a Bali document
 console.log(transactionDocument.toString());
-  transactionDocument: [
+  [
       $document: [
           $timestamp: <2019-04-09T02:58:27.509>
           $consumer: "Derk Norton"
