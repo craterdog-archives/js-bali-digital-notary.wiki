@@ -1,7 +1,7 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
 ### Importing the Modules
-The following code shows a typical set of imports for using the _Bali Digital Notary™_.
+The following code shows a typical set of imports for using the _Bali Digital Notary™_ and how to initialize the notary API.
 ```
 // import required modules
 const debug = 1;  // debug level: [0..3]
@@ -14,7 +14,7 @@ const notary = api.notary(securityModule, account, directory, debug);
 ```
 
 ### Generating a Notary Key
-The following code shows how to initialize the API and generate a new notary key. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
+The following code shows how to generate a new notary key and its associated public key. Notice that this code must be run within an asynchronous function since it makes calls on the notary API which is also an asynchronous API.
 ```
 // generate a new notary key and associated public key
 const publicKey = await notary.generateKey();
