@@ -20,7 +20,7 @@ unforgeable notary seal can be added to a document created using the Bali Compon
 ```
 [
     $document: [
-        $transactionId: #VAWDRN6C4WPR2XLN9QKQYCW8HG6ATWJ7
+        $transaction: #VAWDRN6C4WPR2XLN9QKQYCW8HG6ATWJ7
         $timestamp: <2019-11-25T17:42:51.494>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
