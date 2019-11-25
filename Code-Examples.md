@@ -1,3 +1,5 @@
+![Logo](docs/images/CraterDogLogo.png)
+
 ### Importing the Modules
 The following code shows a typical set of imports for using the _Bali Digital Notary™_.
 ```

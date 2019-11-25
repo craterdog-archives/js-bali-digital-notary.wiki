@@ -1,3 +1,5 @@
+![Logo](docs/images/CraterDogLogo.png)
+
 ### A Quick Example
 The easiest way to understand notarized documents is to look an example:
 ```

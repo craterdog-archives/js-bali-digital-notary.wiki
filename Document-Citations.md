@@ -1,3 +1,5 @@
+![Logo](docs/images/CraterDogLogo.png)
+
 ### A Quick Example
 The easiest way to understand document citations is to look an example:
 ```

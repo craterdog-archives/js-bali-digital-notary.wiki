@@ -1,3 +1,5 @@
+![Logo](docs/images/CraterDogLogo.png)
+
 ### Digital Notary Architecture
 The following diagram shows the architecture of the digital notary project.
 ![Architecture](docs/images/DigitalNotaryArchitecture.png)
