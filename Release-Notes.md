@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.3.1](https://www.npmjs.com/package/bali-digital-notary/v/2.3.1)
+ * Updated the release version to patch `v2.3.1` to address issues with logging debug
+statements when the state machine is in the wrong state.
+ * This problem was actually fixed in version `v2.2.4` of the `bali-component-framework`.
+
 ### [Version 2.3.0](https://www.npmjs.com/package/bali-digital-notary/v/2.3.0)
  * Confusion between the terms _components_ and _documents_ forced the removal of the term
 "component" from the API.  This is a one-time violation of the ban on interface changes in a
