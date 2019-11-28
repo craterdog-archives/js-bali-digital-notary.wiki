@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.3.2](https://www.npmjs.com/package/bali-digital-notary/v/2.3.2)
+ * Updated the release version to patch `v2.3.2` to address issues with document
+generation.
+
 ### [Version 2.3.1](https://www.npmjs.com/package/bali-digital-notary/v/2.3.1)
  * Updated the release version to patch `v2.3.1` to address issues with logging debug
 statements when the state machine is in the wrong state.
