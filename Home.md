@@ -19,7 +19,7 @@ To whet your appetite, here is a short example of a notarized document that demo
 unforgeable notary seal can be added to a document created using the Bali Component Framework™.
 ```
 [
-    $document: [
+    $content: [
         $timestamp: <2019-11-25T20:36:36.124>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>

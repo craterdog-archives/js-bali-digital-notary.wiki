@@ -44,7 +44,7 @@ const certificate = await notary.notarizeDocument(publicKey);
 // print the notarized certificate to the console as a document
 console.log(certificate.toString());
 [
-    $document: [
+    $content: [
         $protocol: v2
         $timestamp: <2019-11-25T20:36:36.038>
         $account: #V6LZ2B8WVXAZ0ZLLLQGAZPSHCX9GYYJB
@@ -109,7 +109,7 @@ transaction = await notary.notarizeDocument(transaction);
 // print the notarized transaction to the console as a document
 console.log(transaction.toString());
 [
-    $document: [
+    $content: [
         $timestamp: <2019-11-25T20:36:36.124>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>

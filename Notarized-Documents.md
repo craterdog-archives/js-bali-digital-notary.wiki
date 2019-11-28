@@ -4,7 +4,7 @@
 The easiest way to understand notarized documents is to look an example:
 ```
 [
-    $document: [
+    $content: [
         $timestamp: <2019-11-25T20:36:36.124>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
@@ -36,7 +36,7 @@ The easiest way to understand notarized documents is to look an example:
 ```
 
 Notice that the notarized document has the following primary attributes:
- * `$document` - This attribute is the document that makes up the main content being digitally signed. It can even be another notarized document that is nested inside the main document implying that the original document was signed multiple times using different notary keys.
+ * `$content` - This attribute is the component that makes up the main content of the document being digitally signed. It can even be another notarized document that is nested inside the main document implying that the original document was signed multiple times using different notary keys.
  * `$protocol` - This attribute captures the version of the notary protocol that was used to digitally sign the document.
  * `$timestamp` - This attribute records the date and time (in UTC) the document was digitally signed.
  * `$certificate` - This attribute is a document citation that references the public notary certificate which can be used to validate the authenticity of the digitally signed document.
