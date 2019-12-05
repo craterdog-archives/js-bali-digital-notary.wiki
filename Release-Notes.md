@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.4.0](https://www.npmjs.com/package/bali-digital-notary/v/2.4.0)
+ * Updated the `index.js` file with shortcuts for test and service based instances of the digital notary.
+
 ### [Version 2.3.2](https://www.npmjs.com/package/bali-digital-notary/v/2.3.2)
  * Updated the release version to patch `v2.3.2` to address issues with document
 generation.
