@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.5.0](https://www.npmjs.com/package/bali-digital-notary/v/2.5.0)
+ * Added an `$account` attribute to a notarized document's list of attributes so that it is possible
+to track which account notarized it without retrieving the public certificate.
+
 ### [Version 2.4.0](https://www.npmjs.com/package/bali-digital-notary/v/2.4.0)
  * Updated the `index.js` file with shortcuts for test and service based instances of the digital notary.
 
