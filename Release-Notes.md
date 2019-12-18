@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.6.1](https://www.npmjs.com/package/bali-digital-notary/v/2.6.1)
+ * Updated the dependency on the `bali-component-framework` to `v2.4.0`.
+
 ### [Version 2.6.0](https://www.npmjs.com/package/bali-digital-notary/v/2.6.0)
  * Added a `generateCredentials(salt)` function to the digital notary API.
  * Changed the `certificate` parameter in the `validDocument()` function to be the fully notarized
