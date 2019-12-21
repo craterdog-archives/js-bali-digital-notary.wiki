@@ -20,13 +20,14 @@ const publicKey = await notary.generateKey();
 // print the public key to the console as a document
 console.log(publicKey.toString());
 [
-    $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.038>
-    $account: #V6LZ2B8WVXAZ0ZLLLQGAZPSHCX9GYYJB
-    $publicKey: '6N83N0VR6MQ9XKGF45G63AP72BV4Y17DTVM4T45ADA07X0VA395H'
+    $publicKey: 'H455JS1F8JVBHB818FTWJ7CNNASFYWMD6M7XC9FHYAV5WKXHTZS0'
+    $algorithms: [
+        $digest: "SHA512"
+        $signature: "ED25519"
+    ]
 ](
     $type: /bali/notary/Certificate/v1
-    $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+    $tag: #WBZ68SY27FX18LDRYZZRNNXGYVMC7YVJ
     $version: v1
     $permissions: /bali/permissions/public/v1
     $previous: none
@@ -42,24 +43,26 @@ const certificate = await notary.notarizeDocument(publicKey);
 // print the notarized certificate to the console as a document
 console.log(certificate.toString());
 [
+    $protocol: v2
+    $timestamp: <2019-12-21T02:17:31.745>
+    $account: #3XXFZZ3B3QG4FZGYK2GT44Y4FXAY9T65
     $content: [
-        $protocol: v2
-        $timestamp: <2019-11-25T20:36:36.038>
-        $account: #V6LZ2B8WVXAZ0ZLLLQGAZPSHCX9GYYJB
-        $publicKey: '6N83N0VR6MQ9XKGF45G63AP72BV4Y17DTVM4T45ADA07X0VA395H'
+        $publicKey: 'H455JS1F8JVBHB818FTWJ7CNNASFYWMD6M7XC9FHYAV5WKXHTZS0'
+        $algorithms: [
+            $digest: "SHA512"
+            $signature: "ED25519"
+        ]
     ](
         $type: /bali/notary/Certificate/v1
-        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+        $tag: #WBZ68SY27FX18LDRYZZRNNXGYVMC7YVJ
         $version: v1
         $permissions: /bali/permissions/public/v1
         $previous: none
     )
-    $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.052>
     $certificate: none
     $signature: '
-        BCN6MC0X7MLVSQL6QPGZ5K1AWJW7DNWT110DNVLJ0MF73ZG823V7AB30TPF6
-        GLSMC3FGACDVA7590L3RQZ1LCMQPFZN2G980S0QP21H
+        6J7955DN9A76DMQWKBKJJWZ18T0RRP0S3W71NFYMG1LV73BPJGBG407HGG28
+        YY4N53HJF8YR046KHJ632BTYDDT4WCN08HKKX528Y1R
     '
 ]($type: /bali/notary/Document/v1)
 ```
@@ -74,12 +77,12 @@ var citation = await notary.activateKey(certificate);
 console.log(citation.toString());
 [
     $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.119>
-    $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+    $timestamp: <2019-12-21T02:17:31.805>
+    $tag: #WBZ68SY27FX18LDRYZZRNNXGYVMC7YVJ
     $version: v1
     $digest: '
-        MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
-        N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
+        7LPLV7DN5G8S20VFZPWWQLK37C2NK780WR6SMMMTYCB6VHG06FYSR7KPXM6L
+        B3VTLL38SLVFSQ0TTPLKPG2T7K6HQ5KVSAZLD3ZLGC0
     '
 ]($type: /bali/notary/Citation/v1)
 ```
@@ -107,33 +110,34 @@ transaction = await notary.notarizeDocument(transaction);
 // print the notarized transaction to the console as a document
 console.log(transaction.toString());
 [
+    $protocol: v2
+    $timestamp: <2019-12-21T02:17:31.812>
+    $account: #3XXFZZ3B3QG4FZGYK2GT44Y4FXAY9T65
     $content: [
-        $timestamp: <2019-11-25T20:36:36.124>
+        $timestamp: <2019-12-21T02:17:31.810>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
         $type: /starbucks/types/Transaction/v2.3
-        $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+        $tag: #3A4P7GH73WSHRR5JM2J9V20R7STQ7K37
         $version: v1
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
-    $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.127>
     $certificate: [
         $protocol: v2
-        $timestamp: <2019-11-25T20:36:36.119>
-        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+        $timestamp: <2019-12-21T02:17:31.805>
+        $tag: #WBZ68SY27FX18LDRYZZRNNXGYVMC7YVJ
         $version: v1
         $digest: '
-            MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
-            N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
+            7LPLV7DN5G8S20VFZPWWQLK37C2NK780WR6SMMMTYCB6VHG06FYSR7KPXM6L
+            B3VTLL38SLVFSQ0TTPLKPG2T7K6HQ5KVSAZLD3ZLGC0
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        Z5Y6Z2D608KT4R4MV39KTTH5VFKKLFLKMFJ0NQGRWB567HA0DSNTAA0LGP4C
-        PXRTBBDS379JBVRHBP00V2XFG3MQ71DS38F2KY0X42R
+        6LZY8QLB051Q8VMR9M9G2HGBYS8GCXY5WD03QXZB9T20L5FQ7KQ5XYYSSK7M
+        79YGCX3BVYM5XN2428JLD8RHPFSJQHHP1YDTC8D0A2H
     '
 ]($type: /bali/notary/Document/v1)
 ```
@@ -142,7 +146,7 @@ console.log(transaction.toString());
 The following code shows how to verify the authenticity of a notarized document. Again, this code must be run within an asynchronous function.
 ```
 // prove the notarized transaction is authentic using the public key
-var result = await notary.validDocument(transaction, publicKey);
+var result = await notary.validDocument(transaction, certificate);
 console.log(result);
 true
 ```
@@ -157,12 +161,12 @@ citation = await notary.citeDocument(transaction);
 console.log(citation.toString());
 [
     $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.200>
-    $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+    $timestamp: <2019-12-21T02:17:31.897>
+    $tag: #3A4P7GH73WSHRR5JM2J9V20R7STQ7K37
     $version: v1
     $digest: '
-        301RF01FS4K3HBYPAF0DSJ4SW1KN3KZSACRSYDFKA2RFHC55W8TT4436LH3V
-        GR23R6LZTPC2M7F08BYZ9JK1PHJKW0ZGYZFWYL81JBH
+        D3BP1BDW40SAF4M4Q9QP8SFNSQGJBBGG60J7VLFGYR670Y06Q321WQCYBRS7
+        L30G0CZZ2C8628V7VVHA4WMNA25Y1743L7LG1FKM918
     '
 ]($type: /bali/notary/Citation/v1)
 ```
