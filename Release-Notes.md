@@ -1,5 +1,10 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.7.0](https://www.npmjs.com/package/bali-digital-notary/v/2.7.0)
+ * Added an optional parameter to the `citeDocument(document, type)` function to specify the type of
+document. This makes it easier to retrieve the cited document later on.
+ * Updated the dependency on the `bali-component-framework` to `v2.4.3`.
+
 ### [Version 2.6.3](https://www.npmjs.com/package/bali-digital-notary/v/2.6.3)
  * Updated the dependency on the `bali-component-framework` to `v2.4.2`.
 
