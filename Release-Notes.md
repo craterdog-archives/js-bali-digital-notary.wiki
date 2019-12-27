@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.8.0](https://www.npmjs.com/package/bali-digital-notary/v/2.8.0)
+ * Reversed the changes from version 2.7.0 since they are not enforceable and add confusion.
+
 ### [Version 2.7.0](https://www.npmjs.com/package/bali-digital-notary/v/2.7.0)
  * Added an optional parameter to the `citeDocument(document, type)` function to specify the type of
 document. This makes it easier to retrieve the cited document later on.
