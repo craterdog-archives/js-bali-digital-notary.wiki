@@ -1,5 +1,8 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.9.0](https://www.npmjs.com/package/bali-digital-notary/v/2.9.0)
+ * Updated the dependency on the `bali-component-framework` to `v2.5.0`.
+
 ### [Version 2.8.0](https://www.npmjs.com/package/bali-digital-notary/v/2.8.0)
  * Reversed the changes from version 2.7.0 since they are not enforceable and add confusion.
 
