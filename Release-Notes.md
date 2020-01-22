@@ -1,5 +1,9 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
+### [Version 2.10.0](https://www.npmjs.com/package/bali-digital-notary/v/2.10.0)
+ * Removed the `$timestamp` attribute from the citation structure. Two citations that cite the same
+document should always be identical regardless of when the citations were created.
+
 ### [Version 2.9.2](https://www.npmjs.com/package/bali-digital-notary/v/2.9.2)
  * Updated the dependency on the `bali-component-framework` to `v2.5.2`.
 
