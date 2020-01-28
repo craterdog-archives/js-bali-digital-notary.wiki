@@ -19,33 +19,33 @@ To whet your appetite, here is a short example of a notarized document that demo
 unforgeable notary seal can be added to a document created using the Bali Component Framework™.
 ```
 [
+    $protocol: v2
+    $timestamp: <2020-01-28T17:04:09.174>
+    $account: #QSKT1QTJ2FZ5B7F2XSYL7RYWXX2AMRSK
     $content: [
-        $timestamp: <2019-11-25T20:36:36.124>
+        $timestamp: <2020-01-28T17:04:09.171>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95
     ](
         $type: /starbucks/types/Transaction/v2.3
-        $tag: #35B2P4GNB32R5AD6HL984NNMRMKLNM0A
+        $tag: #7544JH021G78LVD8D1CV292ZZWQFD938
         $version: v1
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
-    $protocol: v2
-    $timestamp: <2019-11-25T20:36:36.127>
     $certificate: [
         $protocol: v2
-        $timestamp: <2019-11-25T20:36:36.119>
-        $tag: #S1VK1G2LXS1N50P6C4VF9J4XDW25BXHJ
+        $tag: #W9Q9Z8Z971RPQJ2WFQ0YHZVWPGPZDJ6T
         $version: v1
         $digest: '
-            MT4SRCNT2RC6VJMKM2A3FT0PCFWPC59A7CQ7XSGN7K4TK81DN4PZR4X1PDQH
-            N0SFR518XKBQ2MKDP8DND0GQML1F221D3KYZTM466N0
+            K2DHXQVZBB30H2N1091D70219LH6G69BK6T2GW6YBT7TPBYFPSN26W6SMG7S
+            SA10ZBYDN1SSMXZBX1AX08Q93JQ5PQVWCZBWVQ94DBH
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        Z5Y6Z2D608KT4R4MV39KTTH5VFKKLFLKMFJ0NQGRWB567HA0DSNTAA0LGP4C
-        PXRTBBDS379JBVRHBP00V2XFG3MQ71DS38F2KY0X42R
+        XWVVP2ZAG3SJVRX3FS13N9AKDTAH9J3NZ10P23BC432K6HVXZL7BZ27SC779
+        5DXT5GB5HVNWBTCV1GBWY2A5C9YT42F03ZJBH2J2T28
     '
 ]($type: /bali/notary/Document/v1)
 ```
