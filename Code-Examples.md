@@ -7,7 +7,7 @@ The following code shows a typical set of imports for using the _Bali Digital No
 const debug = 1;  // debug level: [0..3]
 const bali = require('bali-component-framework').api(debug);
 const account = bali.tag();  // new account
-const directory = 'config/';
+const directory = 'config/';  // for testing purposes only
 const notary = require('bali-digital-notary').test(account, directory, debug);
 ```
 
