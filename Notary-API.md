@@ -14,30 +14,6 @@ _certificate_ that corresponds to the private notary key used to sign the docume
 cannot be modified later on without the changes being detected.
  * Verify that a cited document hasn't changed since the document citation was created.
 
-The implementation of these functions is provided by two types of security modules:
- * **Hardware Security Module (HSM)** - This module implements all of the security functions in a separate,
-tamper-proof hardware device. The private notary key is generated on this device and never leaves it.
- * **Software Security Module (SSM)** - This module is implemented as a software library and provides all of
-the same security functions as the HSM including key management. Since it is in a software library, it is
-vulnerable to attack and should only be used on a **physically** secure server, or on a client device for
-**testing** purposes only.
-
-Over time, the security protocol used by the digital notary modules will likely evolve due to security issues
-being addressed in specific algorithms or as larger key sizes become necessary. The notary API supports the
-ability to add new versions of the protocol while still handling public certificate based requests that depend
-on earlier versions of the protocol.  All private notary key based requests must use the latest version of the
-protocol to enforce maximum security compliance.
-
-The current version (v2) of the notary protocol uses the following algorithms:
-```
-[
-    $digest: "sha512"
-    $signature: "ed25519"
-]
-```
-There are no existing documents that were notarized using previous versions of the notary protocol so they are
-no longer supported.
-
 ### Digital Notary Interface
 The following UML class diagram shows the details of each function provided by the notary API.
 ![Interface](docs/images/DigitalNotaryInterface.png)
