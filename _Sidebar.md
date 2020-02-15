@@ -1,5 +1,6 @@
  * [Project Overview](Home)
  * [Notary API](Notary-API)
+ * [Security Modules](Security-Modules)
  * [Notarized Documents](Notarized-Documents)
  * [Document Citations](Document-Citations)
  * [Code Examples](Code-Examples)
