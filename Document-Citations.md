@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### A Quick Example
 The easiest way to understand document citations is to look an example:

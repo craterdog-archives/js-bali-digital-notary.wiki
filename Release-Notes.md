@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### [Version 2.10.0](https://www.npmjs.com/package/bali-digital-notary/v/2.10.0)
  * Removed the `$timestamp` attribute from the citation structure. Two citations that cite the same

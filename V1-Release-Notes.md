@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### [Version 1.12.2](https://www.npmjs.com/package/bali-digital-notary/v/1.12.2)
  * Updated the version of the dependency on the `bali-component-framework` to `1.15.0`.
