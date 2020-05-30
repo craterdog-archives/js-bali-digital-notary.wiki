@@ -1,7 +1,12 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### [Version 2.11.0](https://www.npmjs.com/package/bali-digital-notary/v/2.11.0)
- * Updated the dependency on the `bali-component-framework` to `v2.20.0`.
+ * Added a `v2` suffix to the `ssm()` function in the `index.js` file.
+ * Changed `citeDocument()` to only work on non-notarized documents since a notarized document's
+   signature ensures the integrity of the entire notarized document.  Also, the digest of the
+   content of a notarized document is always the same but the digest of notarized document changes
+   each time it is notarized (even when the content has not changed).
+ * Updated the dependency on the `bali-component-framework` to `v2.22.0`.
 
 ### [Version 2.10.15](https://www.npmjs.com/package/bali-digital-notary/v/2.10.15)
  * Updated the dependency on the `bali-component-framework` to `v2.20.0`.
