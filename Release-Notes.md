@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.12.1](https://www.npmjs.com/package/bali-digital-notary/v/2.12.1)
+ * Updated the dependency on the `bali-component-framework` to `v2.22.1`.
+
 ### [Version 2.12.0](https://www.npmjs.com/package/bali-digital-notary/v/2.12.0)
  * Refactored the `DigitalNotary` separating out the concept of a _document_ from a _contract_
    (which is a **notarized** document).  This interface now clearly separates the following:
