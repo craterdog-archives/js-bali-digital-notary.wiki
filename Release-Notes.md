@@ -1,5 +1,10 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.12.0](https://www.npmjs.com/package/bali-digital-notary/v/2.12.0)
+ * Refactored the `DigitalNotary` implementation separating out the concept of a `document` and a
+   `contract` (which is a notarized document).  This reduces a lot of the confusion between the
+   two concepts which were previously both referred to at times as `document`.
+
 ### [Version 2.11.0](https://www.npmjs.com/package/bali-digital-notary/v/2.11.0)
  * Added a `v2` suffix to the `ssm()` function in the `index.js` file.
  * Changed `citeDocument()` to only work on non-notarized documents since a notarized document's
