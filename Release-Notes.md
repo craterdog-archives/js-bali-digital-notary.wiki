@@ -1,9 +1,17 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### [Version 2.12.0](https://www.npmjs.com/package/bali-digital-notary/v/2.12.0)
- * Refactored the `DigitalNotary` implementation separating out the concept of a `document` and a
-   `contract` (which is a notarized document).  This reduces a lot of the confusion between the
-   two concepts which were previously both referred to at times as `document`.
+ * Refactored the `DigitalNotary` separating out the concept of a _document_ from a _contract_
+   (which is a **notarized** document).  This interface now clearly separates the following:
+   * **document** - a `catalog` that has arbitrary attributes and is parameterized with a `$type`,
+     `$tag`, `$version`, `$permissions` and a `$previous` version.
+   * **citation** - a `catalog` that acts as a _Merkle pointer_ to a document and has the following
+     attributes: `$protocol`, `$tag`, `$version` and `$digest`.
+   * **contract** - a `catalog` that is a notarized document that has the following attributes:
+     `$protocol`, `$timestamp`, `$account`, `$document`, `$certificate` citation and `$signature`.
+
+   What were referred to as "documents" are now "contracts", and what were referred to as "draft
+   documents" are now "documents".  This makes things much less confusing.
 
 ### [Version 2.11.0](https://www.npmjs.com/package/bali-digital-notary/v/2.11.0)
  * Added a `v2` suffix to the `ssm()` function in the `index.js` file.
