@@ -1,7 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### Importing the Modules
-The following code shows how to import the _Bali Digital Notary™_ package and how to initialize the notary API.
+The following code shows how to import the _Bali Digital Notary™_ package and how to initialize
+the notary API.
 ```
 const debug = 1;  // debug level: [0..3]
 const bali = require('bali-component-framework').api(debug);
@@ -15,12 +16,13 @@ The `debug` level can be set to one of the following values:
  * 2 - additional validation of arguments passed into the API will occur
  * 3 - detailed information will be logged to `console.log`
 
-Note that the above example uses a **test** version of the digital notary. The actual statements required
-depends on whether the code resides in a client application or if it is part of a secure service.
+_Note that the above example uses a **test** version of the digital notary. The actual statements
+required depends on whether the code resides in a client application or if it is part of a secure
+service._
 
 #### Client Application
-When implementing a client application that uses a BLE enabled hardware security module (HSM) use the
-following declarations:
+When implementing a client application that uses a BLE enabled hardware security module (HSM) use
+the following declarations:
 ```
 const hsm = require('bali-hsm-proxy').proxy(directory, debug);  // hardware security module proxy
 const notary = require('bali-digital-notary').notary(hsm, account, directory, debug);
@@ -33,72 +35,84 @@ const notary = require('bali-digital-notary').service(debug);
 ```
 
 ### Generating a Notary Key
-The following code examples show how to generate a new _notary key_ and its associated _public key_.
+The following code examples show how to generate a new _notary key_ and its associated _public
+certificate_.
 ```
-const publicKey = await notary.generateKey();
-console.log('public key: ' + publicKey);
+var certificate = await notary.generateKey();
+console.log('public certificate: ' + certificate);
 ```
-This code (and **all** code in these examples) must be run within an **asynchronous** function since it makes
-calls on the notary API which is also an asynchronous API. The _notary key_ is kept private within the digital notary
-object whereas the _public key_ is returned within a _catalog_ component wrapper.
+This code (and **all** code in these examples) must be run within an **asynchronous** function
+since it makes calls on the notary API which is also an asynchronous API. The _notary key_ is kept
+private within the digital notary object whereas the _public certificate_ is returned as a
+document.
 
-The resulting public key is displayed below in _[Bali Document Notation](https://github.com/craterdog-bali/js-bali-component-framework/wiki/Document-Notation)™_.
+The resulting public certificate _document_ is displayed below using
+_[Bali Document Notation](https://github.com/craterdog-bali/js-bali-component-framework/wiki/Document-Notation)™_.
 ```
-public key: [
-    $publicKey: 'D2BH3YMSGP1K1DAPFWN4HKFQ8TVD531HNJ899VX14P7Y1F7ZFBL0'
+public certificate: [
+    $publicKey: '09AJQ7NJSKSKBJMGT3K21KZTZZF2C58B42FP72BSBZQVZ56P9HV0'
     $algorithms: [
         $digest: "SHA512"
         $signature: "ED25519"
     ]
 ](
     $type: /bali/notary/Certificate/v1
-    $tag: #PY2TPFXM3TFM57Q5QW13CCPNKANX74VY
+    $tag: #3Q63XLP6N0PHDMDC4YNTTJX4GS203CN7
     $version: v1
     $permissions: /bali/permissions/public/v1
     $previous: none
 )
 ```
+All documents including this certificate are _parameterized_ by standard attributes that are
+required during the notarization process. These include the `$type` of the document, the unique
+`$tag` and `$version` string that identify the document, a named reference to the `$permissions`
+that define who is allowed to access the document, and finally, a document citation to the
+`$previous` version of the document if one exists (in this case it doesn't since this is the first
+version of the notary key).
 
-### Creating the Associated Public Certificate
-The next code examples show how to _notarize_ the new public key using the new notary key to create a _public certificate_.
+### Notarizing the Public Certificate
+The next code examples show how to _notarize_ the public certificate using the new notary key to
+create a _notarized contract_.
+
 ```
-const certificate = await notary.notarizeDocument(publicKey);
-console.log('certificate: ' + certificate);
+certificate = await notary.notarizeDocument(certificate);
+console.log('notarized certificate: ' + certificate);
 ```
 
 The resulting notarized public certificate is displayed below.
 ```
-certificate: [
+notarized certificate: [
     $protocol: v2
-    $timestamp: <2020-02-02T16:26:45.402>
-    $account: #A7NYL25P7179Z1HH7NCHF0XPWANF47VM
-    $content: [
-        $publicKey: 'D2BH3YMSGP1K1DAPFWN4HKFQ8TVD531HNJ899VX14P7Y1F7ZFBL0'
+    $timestamp: <2020-06-03T20:39:54.839>
+    $account: #XR3JC5SNH03M6R1K0XMKY3CDXF40CY5Z
+    $document: [
+        $publicKey: '09AJQ7NJSKSKBJMGT3K21KZTZZF2C58B42FP72BSBZQVZ56P9HV0'
         $algorithms: [
             $digest: "SHA512"
             $signature: "ED25519"
         ]
     ](
         $type: /bali/notary/Certificate/v1
-        $tag: #PY2TPFXM3TFM57Q5QW13CCPNKANX74VY
+        $tag: #3Q63XLP6N0PHDMDC4YNTTJX4GS203CN7
         $version: v1
         $permissions: /bali/permissions/public/v1
         $previous: none
     )
     $certificate: none
     $signature: '
-        8V20KTJN2LMN5TG3L89WZQ8HLX6R2JL80FHMH2B5JV2TQ1X49WF1CZLDPXT1
-        A0RFB9V09GWP33X0LYQQA5MQKC2D2ZFVSLD4ANTXY20
+        QRNDQ8VL46FCKGMYV2GLQMBHQD0RFMMN1XTV9LB3V17RX7TGAPVNKJ6H2D6T
+        D28MT0DMRJHBJ7YK345L2G0KYT6L8YRJKMGJX76F41R
     '
-]($type: /bali/notary/Document/v1)
+]($type: /bali/notary/Contract/v1)
 ```
-Notice that the component containing the public key has been embedded as the content within a _document_ that contains
-additional information about the _account_ that owns the document, and a _digital signature_ that can be used to verify the
-authenticity of the document using the embedded public key.
+Notice that the document containing the public certificate has been embedded within a _contract_
+that contains additional information about the `$account` that owns the certificate, and a digital
+`$signature` that can be used to verify the authenticity of the certificate using the embedded
+`$publicKey`.
 
-### Activating the Notary Key
-A notary key must be _activated_ using its associated notarized public certificate before it can be used to
-notarize additional documents. The next example shows how to do this.
+### Activating the Private Notary Key
+A private notary key must be _activated_ using its associated notarized public certificate before
+it can be used to notarize additional documents. The next example shows how to do this.
 ```
 var citation = await notary.activateKey(certificate);
 console.log('certificate citation: ' + citation);
@@ -108,99 +122,114 @@ A _document citation_ referencing the public certificate is returned. It is disp
 ```
 certificate citation: [
     $protocol: v2
-    $tag: #PY2TPFXM3TFM57Q5QW13CCPNKANX74VY
+    $tag: #3Q63XLP6N0PHDMDC4YNTTJX4GS203CN7
     $version: v1
     $digest: '
-        D4V07V6RBGBV6GSJM54AZMQW6P73B3KT3M26RN3TM74X184GNDDKY0TMA9AM
-        0594SNB0QYVPT2M9YGR83DM29F0FT0NGHCACNRFCG58
+        88WYW89LHWXMZ2P5B99JJKGXQ8RZTH59TFRRZCYYS7HBVNTX1X1DBY7L147Q
+        Q7A526SGWDY614WQ5KPPMMVPW5QZ70BL0NXLN96ZS9H
     '
 ]($type: /bali/notary/Citation/v1)
 ```
-Each document citation contains attributes describing the version of the _security protocol_ used to create the
-citation, the _unique tag_ and _version string_ for the cited document, and a _digital digest_ (fingerprint) of the
-cited document that can be used to verify that the document has not been modified or corrupted since it was
-created. If even a single character in the cited document is changed, the digital digest in the document citation
-won't match.
+Each document citation contains attributes describing the version of the security `$protocol` used
+to create the citation, the unique `$tag` and `$version` string for the cited document, and a
+digital `$digest` (or fingerprint) of the cited document that can be used to verify that the
+document has not been modified or corrupted since it was created. If even a single character in
+the cited document is changed, the digital digest in the document citation will be completely
+different.
 
 ### Notarizing a Document
-The next code example shows how to create and notarize an example transaction document. First, we create a new catalog
-component using a JavaScript object containing the attributes that define the transaction.
+The next code example shows how to create and notarize an example transaction document. First, we
+create a new document specifying its type and using a JavaScript object to define the attributes
+that are included in the transaction.
 ```
-const catalog = bali.catalog({
+const transaction = bali.instance('/starbucks/types/Transaction/v2.3', {
     $timestamp: bali.moment(),  // now
-    $consumer: bali.text('Derk Norton'),
-    $merchant: bali.reference('https://www.starbucks.com/'),
-    $amount: bali.component('4.95($currency: $USD)')
-}, {
-    $type: bali.component('/starbucks/types/Transaction/v2.3'),
-    $tag: bali.tag(),
-    $version: bali.version(),
-    $permissions: bali.component('/bali/permissions/Public/v1'),
-    $previous: bali.NONE
+    $consumer: 'Derk Norton',
+    $merchant: '<https://www.starbucks.com/>',
+    $amount: '4.95($currency: $USD)'
 });
-```
-The catalog is also _parameterized_ using a second JavaScript object containing standard attributes that are required
-by all documents that are to be notarized. These include the _type_ of document, the _unique tag_ and _version
-string_ that identify the document, a named reference to the _permissions_ that define who is allowed to access
-the document, and finally, a citation to the previous version of the document if one exists (in this case it doesn't).
-
-Once we have defined a catalog component containing the transaction information, we can notarize it as follows.
-```
-const transaction = await notary.notarizeDocument(catalog);
 console.log('transaction: ' + transaction);
 ```
-
-The result is a notarized document.
+The result is the transaction document.
 ```
-transaction: [
+$transaction: [
+    $timestamp: <2020-06-03T20:39:54.906>
+    $consumer: "Derk Norton"
+    $merchant: <https://www.starbucks.com/>
+    $amount: 4.95($currency: $USD)
+](
+    $type: /starbucks/types/Transaction/v2.3
+    $tag: #DF7V9NX82DNYFZ1FCGRSWSFDDKW6Y7R9
+    $version: v1
+    $permissions: /bali/permissions/Public/v1
+    $previous: none
+)
+```
+Again, the transaction document is _parameterized_ by the standard attributes that are required by
+all documents that are to be notarized.
+
+Once we have defined a document containing the transaction information, we can notarize it as
+follows.
+```
+const contract = await notary.notarizeDocument(transaction);
+console.log('contract: ' + contract);
+```
+
+The result is a notarized contract containing the transaction document.
+```
+contract: [
     $protocol: v2
-    $timestamp: <2020-02-02T16:26:45.477>
-    $account: #A7NYL25P7179Z1HH7NCHF0XPWANF47VM
-    $content: [
-        $timestamp: <2020-02-02T16:26:45.469>
+    $timestamp: <2020-06-03T20:39:54.912>
+    $account: #XR3JC5SNH03M6R1K0XMKY3CDXF40CY5Z
+    $document: [
+        $timestamp: <2020-06-03T20:39:54.906>
         $consumer: "Derk Norton"
         $merchant: <https://www.starbucks.com/>
         $amount: 4.95($currency: $USD)
     ](
         $type: /starbucks/types/Transaction/v2.3
-        $tag: #HSPJ9GJ347D6D294YS0R6TQW33GDCSRS
+        $tag: #DF7V9NX82DNYFZ1FCGRSWSFDDKW6Y7R9
         $version: v1
         $permissions: /bali/permissions/Public/v1
         $previous: none
     )
     $certificate: [
         $protocol: v2
-        $tag: #PY2TPFXM3TFM57Q5QW13CCPNKANX74VY
+        $tag: #3Q63XLP6N0PHDMDC4YNTTJX4GS203CN7
         $version: v1
         $digest: '
-            D4V07V6RBGBV6GSJM54AZMQW6P73B3KT3M26RN3TM74X184GNDDKY0TMA9AM
-            0594SNB0QYVPT2M9YGR83DM29F0FT0NGHCACNRFCG58
+            88WYW89LHWXMZ2P5B99JJKGXQ8RZTH59TFRRZCYYS7HBVNTX1X1DBY7L147Q
+            Q7A526SGWDY614WQ5KPPMMVPW5QZ70BL0NXLN96ZS9H
         '
     ]($type: /bali/notary/Citation/v1)
     $signature: '
-        S0YQ9Q5JYJMAFCGR39BV0JN7JQ1LJWCFR8D4QK761SVZ1S80AKNVNBR54VB9
-        WBS080MYA7N443WD4SVDA32814QD03TFG623NV91T0H
+        24GXP6Y6P1H0Y3P4LN2SXH0F9NR0JAVR4MQH9247X2FMXMJN2TH83XRZ0795
+        S0T2S3AWVLFCV7M3R7K8CTXC580R77KD5ANR7GKDR2H
     '
-]($type: /bali/notary/Document/v1)
+]($type: /bali/notary/Contract/v1)
 ```
-Notice that the structure of this notarized document is the same as the notarized public certificate. However,
-in this document, the `$certificate` attribute contains a document citation to the public certificate that can be
-used to validate the _digital signature_ on this document.
+Notice that the structure of this contract is the same as the notarized public certificate.
+However, in this contract, the `$certificate` attribute contains a document citation to the public
+certificate that can be used to validate the digital `$signature` on this document. In fact,
+it cites **the** public certificate for our private notary key since it was our notary key
+that was used to notarize this transaction.  Look closely and you will see that it matches
+the certificate citation displayed earlier.
 
-In the notarized public certificate, the `$certificate` attribute was set to `none` since it is not possible to create
-a document citation to a document before that document exists and in the case of the notarized public certificate,
-that document would be attempting to cite itself.
+In the notarized public certificate, the `$certificate` attribute was set to `none` since it is
+not possible to create a document citation to a document before that document exists and in the
+case of the notarized public certificate, that document would be attempting to cite itself.
 
-### Validating a Notarized Document
-Now let's look at how one goes about validating a notarized document.
+### Validating a Notarized Contract
+Now let's look at how one goes about validating a notarized contract.
 ```
-const isValid = await notary.validDocument(transaction, certificate);
+const isValid = await notary.validDocument(contract, certificate);
 console.log('is valid: ' + isValid);
 ```
-It's very easy, we just pass to the notary the notarized document for the transaction, along with the notarized
-public certificate cited within the transaction document. The digital notary knows how to use the public key within
-the public certificate to validate the digital signature within the transaction document. Because the public
-certificate is the same one that was generated and notarized by our digital notary, the signature should be valid.
+It's very easy, we just pass to the notary the notarized contract for the transaction, along with
+the notarized public certificate cited within the transaction document. The digital notary knows
+how to use the public key within the public certificate to validate the digital signature within
+the transaction contract. Because the public certificate is the same one that was generated and
+notarized by our digital notary, the signature should be valid.
 
 ```
 is valid: true
@@ -208,36 +237,41 @@ is valid: true
 And it is.
 
 ### Citing a Notarized Document
-Just as we have a document citation to our notarized public certificate, we can create a document citation to our
-newly notarized transaction document.
+Just as we have a document citation to our notarized public certificate, we can create a document
+citation to our newly notarized transaction document.
 ```
 citation = await notary.citeDocument(transaction);
 console.log('transaction citation: ' + citation);
 
 ```
+Note that we pass in the transaction document, not the notarized contract.
 
 The resulting document citation for the transaction is displayed below.
 ```
 transaction citation: [
     $protocol: v2
-    $tag: #HSPJ9GJ347D6D294YS0R6TQW33GDCSRS
+    $tag: #DF7V9NX82DNYFZ1FCGRSWSFDDKW6Y7R9
     $version: v1
     $digest: '
-        4N4VC1SWN3VWWX3QDH0AJD1MNQ7MNPK7VX0RHLLV376B5RZML0Q7Z05SAR11
-        2PJFZXMX5JSTZ9R5XRHRQMXG95BRWTB74LYXTAXT1P8
+        MLQSXVJKJRKZ3VK80WMLQA78YD7XR8P74SQNHGR0JJC2XTBD1YFMWQABL8M3
+        MZ420WPTXCNS06CKLZFX2WA1ZZYT1M72536NS0PYADR
     '
 ]($type: /bali/notary/Citation/v1)
 ```
-It has the same attributes as any other document citation including the citation for our public certificate.
-The values of the identifying attributes and the digital digest are different of course since it is citing a different document.
+It has the same attributes as any other document citation.  The values of the identifying
+attributes and the digital digest are different from the values for the certificate citation
+of course since this one is citing a different document.
 
 ### Validating a Document Citation
-Similar to using a public certificate to validate the digital signature in a notarized document, we can use the digital digest in a document citation to verify that the cited document has not been modified.
+Similar to using a notarized public certificate to validate the digital signature in a notarized
+contract, we can use the digital digest in a document citation to verify that the cited document
+has not been modified or corrupted in any way.
 ```
 const citationMatches = await notary.citationMatches(citation, transaction);
 console.log('citation matches: ' + citationMatches);
 ```
-In this case, the document citation and cited document are passed to the digital notary to see if it matches.
+In this case, the document citation and cited document are passed to the digital notary to confirm
+that the citation matches.
 
 ```
 citation matches: true
