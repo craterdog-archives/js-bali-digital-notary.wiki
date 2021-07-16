@@ -1,5 +1,11 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.15.0](https://www.npmjs.com/package/bali-digital-notary/v/2.15.0)
+ * Converted dependency on `supercop.js` to newer `supercop` which supports asynchronous.
+
+### [Version 2.14.0](https://www.npmjs.com/package/bali-digital-notary/v/2.14.0)
+ * Updated all dependencies to the latest stable versions.
+
 ### [Version 2.13.0](https://www.npmjs.com/package/bali-digital-notary/v/2.13.0)
  * Updated all dependencies to the latest stable versions.
 
