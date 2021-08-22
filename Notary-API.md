@@ -2,6 +2,7 @@
 
 ### Digital Notary Architecture
 The following diagram shows the architecture of the digital notary project.
+
 ![Architecture](docs/images/DigitalNotaryArchitecture.png)
 
 The _Notary API_ provides a unified interface into the _Bali Digital Notary™_ that allows a client application
@@ -16,6 +17,7 @@ cannot be modified later on without the changes being detected.
 
 ### Digital Notary Interface
 The following UML class diagram shows the details of each function provided by the notary API.
+
 ![Interface](docs/images/DigitalNotaryInterface.png)
 
 It also shows the attributes associated with some of the key component types that make up the API. Note, in

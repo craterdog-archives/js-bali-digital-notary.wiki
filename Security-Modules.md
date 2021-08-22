@@ -2,6 +2,7 @@
 
 ### Security Module Framework
 The following diagram shows the architecture of the security module framework.
+
 ![Architecture](docs/images/SecurityModuleFramework.png)
 
 ### Security Module Interface

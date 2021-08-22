@@ -4,6 +4,7 @@
 You have arrived at version 2 of the _Bali Digital Notary™_ project.  The _Bali Digital Notary™_
 project provides an API that facilitates the digital notarization of documents created using the
 [_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki).
+
 ![Pyramid](docs/images/BaliPyramid.png)
 
 Notarized documents are at the heart of the
