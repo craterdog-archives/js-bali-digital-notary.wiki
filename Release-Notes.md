@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.47.0](https://www.npmjs.com/package/bali-digital-notary/v/2.47.0)
+ * Updated the dependency on the `bali-component-framework` to `v2.77.0`.
+
 ### [Version 2.46.0](https://www.npmjs.com/package/bali-digital-notary/v/2.46.0)
  * Updated the dependency on the `bali-component-framework` to `v2.76.0`.
 
